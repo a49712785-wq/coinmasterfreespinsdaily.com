@@ -42,14 +42,18 @@ h1{font-size:1.7rem;margin-bottom:12px;line-height:1.3;color:var(--ink)}
 h2{font-size:1.2rem;margin:26px 0 10px;color:var(--ink)}
 h2.sec{margin:26px 0 10px;font-size:1.2rem;color:var(--ink)}
 p{margin-bottom:14px}
-.hero{background:linear-gradient(135deg,#2E1065 0%,#4C1D95 55%,#6D28D9 100%);border-radius:22px;padding:32px 22px 26px;text-align:center;margin:22px 0 8px;color:#FFF7E0;box-shadow:0 12px 32px rgba(46,16,101,.28);border:1px solid rgba(245,179,1,.45)}
+.hero{background:linear-gradient(135deg,#2E1065 0%,#4C1D95 55%,#6D28D9 100%);border-radius:22px;padding:20px 20px 18px;text-align:center;margin:16px 0 6px;color:#FFF7E0;box-shadow:0 12px 32px rgba(46,16,101,.28);border:1px solid rgba(245,179,1,.45)}
 .hero h1{color:#FFF7E0;margin-bottom:6px}
-.coin-ring{font-size:3rem;line-height:1;margin-bottom:6px}
-.bigtotal{font-family:'Poppins',sans-serif;font-size:3.4rem;font-weight:800;line-height:1;background:linear-gradient(180deg,#FFE27A,#F5B301);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 2px}
-.bigtotal-label{font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:.14em;color:var(--gold-soft);margin-bottom:8px}
+.hero-date{display:inline-block;font-size:.8rem;font-weight:700;color:#2E1065;background:var(--gold);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.bigtotal-line{font-family:'Poppins',sans-serif;font-size:1.55rem;font-weight:800;color:var(--gold-soft);line-height:1.35;margin:2px 0 4px}
+.bigtotal-line b{font-size:2.1rem;background:linear-gradient(180deg,#FFE27A,#F5B301);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bigtotal-sub{font-size:.95rem;color:#E9D5FF;margin-bottom:6px}
 .trustbar{display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,211,77,.45);border-radius:12px;padding:10px 16px;font-size:.85rem;color:#EDE9FE;margin:12px 0}
 .trustbar b{color:var(--gold-soft)}
+.slim-note{background:var(--lav);border-radius:999px;font-size:.85rem;color:var(--purple-mid);text-align:center;padding:8px 14px;margin:4px 0 10px}
+.trust-after{text-align:center;margin:8px 0 4px}
+.trust-after .trustbar{background:#fff;border:1px solid var(--line);color:var(--mut)}
+.trust-after .trustbar b{color:var(--purple-mid)}
 .dailystatus{display:block;background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:10px 16px;font-size:.88rem;color:#78350F;margin:10px auto;max-width:560px;font-weight:600}
 .method{font-size:.82rem;color:var(--mut);text-align:center;margin-bottom:6px}
 .method a{color:var(--purple);font-weight:700}
@@ -152,7 +156,7 @@ ol.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:3
 .vsearch input{flex:1;min-width:220px;padding:12px 16px;border:2px solid var(--gold);border-radius:999px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);outline:none}
 .vsearch input:focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--lav)}
 .vsearch span{font-size:.85rem;color:var(--mut);font-weight:600}
-@media (max-width:520px){.bigtotal{font-size:2.6rem}.collect{padding:8px 12px;font-size:.8rem}.coin{width:44px;height:44px;font-size:1.25rem}}
+@media (max-width:520px){.bigtotal-line{font-size:1.3rem}.bigtotal-line b{font-size:1.8rem}.collect{padding:8px 12px;font-size:.8rem}.coin{width:44px;height:44px;font-size:1.25rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do Coin Master free spins links expire?","acceptedAnswer":{"@type":"Answer","text":"Yes. Links usually stop working within about 3 days of the day they were issued, We are measuring the exact window in our first week and will update this answer with real data. Until then, claim links as soon as you see them — never wait for day 3."}},{"@type":"Question","name":"How many free spins can I get per day?","acceptedAnswer":{"@type":"Answer","text":"Only the real sum of that day's verified links — we never inflate the number. On November 29, for example, there were 8 verified links worth 750 spins in total. Some days have more, some days fewer, and some days nothing new drops at all. The total on this page is always the sum of the cards above it."}},{"@type":"Question","name":"Are there real Coin Master redeem codes?","acceptedAnswer":{"@type":"Answer","text":"No. Coin Master has no typed-code box to redeem anything in — rewards come through tap-to-claim links from Moon Active's official channels. Any site listing typed 'redeem codes' for 100K spins is not showing real codes, and we publish no code lists on this site."}},{"@type":"Question","name":"Why did a link fail for me?","acceptedAnswer":{"@type":"Answer","text":"Usually one of three reasons: the link expired (older than about 3 days), you already claimed it (one claim per account per link), or you opened it on a desktop browser instead of the phone where Coin Master is installed. Try the other links from today — each one is a separate gift."}},{"@type":"Question","name":"Do I need to log in or sign up to claim?","acceptedAnswer":{"@type":"Answer","text":"No. Every link on this page opens Coin Master's official reward page and adds spins to your game. We never ask for your password, your Facebook login, or any account details — any site that does is running a scam."}},{"@type":"Question","name":"Is this site affiliated with Moon Active?","acceptedAnswer":{"@type":"Answer","text":"No. This is an independent fan resource. Coin Master is a game by Moon Active, and we are not affiliated with, endorsed by, or connected to Moon Active in any way."}},{"@type":"Question","name":"Where do the links on this page come from?","acceptedAnswer":{"@type":"Answer","text":"Moon Active's official posts and reward channels — Facebook, Instagram, X, YouTube, email and chat. Every link is checked on Moon Active's official reward host before it is published, and each card shows its check time."}},{"@type":"Question","name":"How often are the links updated?","acceptedAnswer":{"@type":"Answer","text":"We check the official channels several times a day, and new links go live here within the hour they drop. Each card shows the exact time it was checked, so you never have to guess how fresh it is."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Coin Master Free Spins Daily","url":"https://coinmasterfreespinsdaily.com/","description":"Independent fan site publishing verified daily Coin Master free spins links."}</script>
@@ -164,20 +168,15 @@ ol.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:3
 </div></header>
 <main><div class="wrap">
 <div class="hero">
-<h1>Coin Master Free Spins — November 30, 2026</h1>
-<div class="coin-ring">🪙</div>
-<p class="bigtotal">750</p>
-<p class="bigtotal-label">FREE SPINS STILL LIVE</p>
+<h1>Coin Master Free Spins Today</h1>
+<p class="hero-date">📅 November 30, 2026</p>
+<p class="bigtotal-line">🪙 <b>750</b> FREE SPINS STILL LIVE</p>
 <p class="bigtotal-sub">8 verified links from Nov 29 — no new drops yet today</p>
-<div class="trustbar">✓ Updated <b>November 30, 2026 at 01:53 AM PKT</b> &nbsp;·&nbsp; <b>8</b> links checked &nbsp;·&nbsp; <b>8</b> live<br><span style="font-size:.78rem">🔖 Bookmark this page — new verified links land here the moment they drop.</span></div>
-<div class="dailystatus">No new drops yet today (Nov 30) — 8 links from Nov 29 still live, re-verified ✓</div>
-<p class="method">Every link below was checked on Moon Active's official reward host before publishing. <a href="/methodology/">How we verify →</a></p>
-<p class="method">Official Moon Active links only. No login, no signup, no codes to type.</p>
 </div>
 <div class="dayhead"><h2>🟢 Live Now — every active spin link</h2><span class="live">8 LIVE</span></div>
 <div class="links">
 <h3 class="subhead">🆕 Today's drops</h3>
-<div class="empty">No new drops yet today (Nov 30). New links land here the moment they drop — check back, or bookmark this page.</div>
+<p class="slim-note">No new drops yet today (Nov 30) — new links land here the moment they drop.</p>
 <h3 class="subhead">Still active — Nov 29</h3>
 <a class="gift" href="https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&amp;af_xp=social&amp;c=pe_EMAILOXFTZM_20261128&amp;af_ad=coinmasterfreespinsdaily.com&amp;af_force_deeplink=true&amp;af_adset=EMAIL&amp;deep_link_sub1=promotions&amp;af_dp=coinmaster%3A%2F%2Fpromotions&amp;pid=Reward%20link" rel="nofollow noopener">
   <div class="top">
@@ -301,6 +300,12 @@ ol.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:3
 </a>
 <div style="text-align:right;margin:-6px 4px 12px;font-size:.75rem"><a href="/contact/" style="color:var(--mut)">Report broken link</a></div>
 </div>
+<div class="trust-after">
+<div class="trustbar">✓ Updated <b>November 30, 2026 at 01:53 AM PKT</b> &nbsp;·&nbsp; <b>8</b> links checked &nbsp;·&nbsp; <b>8</b> live<br><span style="font-size:.78rem">🔖 Bookmark this page — new verified links land here the moment they drop.</span></div>
+<p class="method">Every link below was checked on Moon Active's official reward host before publishing. <a href="/methodology/">How we verify →</a></p>
+<p class="method">Official Moon Active links only. No login, no signup, no codes to type.</p>
+</div>
+
 <div class="claim">
 <h3>How to claim in 30 seconds</h3>
 <ol>
