@@ -7,6 +7,9 @@
 <meta name="description" content="Privacy policy for Coin Master Free Spins Daily: no accounts or passwords collected — how analytics and advertising cookies would be used here, and how to opt out.">
 <link rel="canonical" href="https://coinmasterfreespinsdaily.com/privacy/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <meta property="og:title" content="Privacy Policy — Coin Master Free Spins Daily">
 <meta property="og:description" content="Privacy policy for Coin Master Free Spins Daily: no accounts or passwords collected — how analytics and advertising cookies would be used here, and how to opt out.">
 <meta property="og:type" content="website">
@@ -15,28 +18,139 @@
 <meta name="twitter:title" content="Privacy Policy — Coin Master Free Spins Daily">
 <meta name="twitter:description" content="Privacy policy for Coin Master Free Spins Daily: no accounts or passwords collected — how analytics and advertising cookies would be used here, and how to opt out.">
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--acc:#22c55e;--txt:#f1f5f9;--mut:#94a3b8}
+:root{--bg:#FFF9EC;--card:#fff;--ink:#2A1745;--body:#46355F;--mut:#6F6390;--purple:#6D28D9;--purple-mid:#4C1D95;--purple-deep:#2E1065;--lav:#EDE9FE;--line:#E7DCF7;--gold:#F5B301;--gold-soft:#FFD34D;--gold-deep:#92400E;--gold-bg:#FEF3C7;--green:#15803D;--green-bg:#DCFCE7;--red:#B91C1C;--red-bg:#FEE2E2}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-header{padding:18px 0;border-bottom:1px solid #1e293b}
-.brand{font-size:1.35rem;font-weight:800;color:#fff;text-decoration:none}
-.brand span{color:var(--acc)}
-nav{margin-top:8px;font-size:.9rem}
-nav a{color:var(--mut);text-decoration:none;margin-right:16px}
-main{padding:28px 0}
-h1{font-size:1.7rem;margin-bottom:12px}
-h2{font-size:1.15rem;margin:22px 0 8px;color:#fff}
-p{margin-bottom:12px;color:#cbd5e1;font-size:.95rem}
-footer{border-top:1px solid #1e293b;margin-top:34px;padding:22px 0 40px;font-size:.82rem;color:var(--mut)}
-footer a{color:var(--mut);margin-right:14px;text-decoration:none}
-.disc{margin-top:12px;font-size:.76rem;color:#64748b}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--body);line-height:1.65}
+h1,h2,h3,.brand,.reward,summary{font-family:'Poppins','Inter',system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}
+.brand{font-size:1.35rem;font-weight:800;color:var(--ink);text-decoration:none}
+.brand span{color:var(--gold-deep)}
+nav{margin-top:6px;font-size:.9rem}
+nav a{color:var(--mut);text-decoration:none;margin-right:16px;font-weight:600}
+nav a:hover{color:var(--purple)}
+main{padding:6px 0}
+h1{font-size:1.7rem;margin-bottom:12px;line-height:1.3;color:var(--ink)}
+h2{font-size:1.2rem;margin:26px 0 10px;color:var(--ink)}
+h2.sec{margin:26px 0 10px;font-size:1.2rem;color:var(--ink)}
+p{margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#2E1065 0%,#4C1D95 55%,#6D28D9 100%);border-radius:22px;padding:32px 22px 26px;text-align:center;margin:22px 0 8px;color:#FFF7E0;box-shadow:0 12px 32px rgba(46,16,101,.28);border:1px solid rgba(245,179,1,.45)}
+.hero h1{color:#FFF7E0;margin-bottom:6px}
+.coin-ring{font-size:3rem;line-height:1;margin-bottom:6px}
+.bigtotal{font-family:'Poppins',sans-serif;font-size:3.4rem;font-weight:800;line-height:1;background:linear-gradient(180deg,#FFE27A,#F5B301);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 2px}
+.bigtotal-label{font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:.14em;color:var(--gold-soft);margin-bottom:8px}
+.bigtotal-sub{font-size:.95rem;color:#E9D5FF;margin-bottom:6px}
+.trustbar{display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,211,77,.45);border-radius:12px;padding:10px 16px;font-size:.85rem;color:#EDE9FE;margin:12px 0}
+.trustbar b{color:var(--gold-soft)}
+.dailystatus{display:block;background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:10px 16px;font-size:.88rem;color:#78350F;margin:10px auto;max-width:560px;font-weight:600}
+.method{font-size:.82rem;color:var(--mut);text-align:center;margin-bottom:6px}
+.method a{color:var(--purple);font-weight:700}
+.dayhead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.dayhead h2{font-size:1.15rem;margin:0}
+.subhead{font-size:1rem;margin:18px 0 10px;color:var(--ink);border-left:4px solid var(--gold);padding-left:10px}
+.live{font-size:.72rem;font-weight:700;background:var(--gold);color:var(--purple-deep);padding:3px 10px;border-radius:999px}
+.exp{font-size:.72rem;font-weight:700;background:#E5E7EB;color:#6B7280;padding:3px 10px;border-radius:999px}
+.gift{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px;text-decoration:none;color:var(--body);transition:border-color .15s,box-shadow .15s;box-shadow:0 2px 8px rgba(46,16,101,.05)}
+.gift:hover{border-color:var(--gold);box-shadow:0 6px 20px rgba(46,16,101,.12)}
+.gift .top{display:flex;align-items:center;gap:12px}
+.coin{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE27A,#F5B301 60%,#D97706);display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:inset 0 0 0 2px rgba(146,64,14,.25),0 2px 6px rgba(146,64,14,.25)}
+.gift .reward{font-weight:700;font-size:1.05rem;color:var(--ink)}
+.gift .amt{color:var(--gold-deep);font-weight:700}
+.collect{margin-left:auto;flex:0 0 auto;background:var(--gold);color:var(--purple-deep);font-weight:800;font-size:.85rem;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.gift .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:.78rem;color:var(--mut)}
+.pill{background:var(--lav);border:1px solid #DDD0F5;border-radius:999px;padding:2px 10px;color:#5B21B6}
+.pill.date{background:var(--gold-bg);border-color:var(--gold);color:#78350F;font-weight:700}
+.pill.ok{background:var(--green-bg);border-color:#86EFAC;color:var(--green)}
+.pill.soon{background:var(--gold-bg);border-color:var(--gold);color:#78350F}
+.pill.expired{background:var(--red-bg);border-color:#FCA5A5;color:var(--red)}
+.pill.exp2{background:var(--gold-bg);border-color:var(--gold);color:#78350F;font-weight:700}
+.pill.newb{background:var(--gold);color:var(--purple-deep);border-color:var(--gold);font-weight:800}
+.claim{background:linear-gradient(135deg,#2E1065,#5B21B6);border-radius:18px;padding:22px;margin:24px 0;color:#EDE9FE}
+.claim h3{margin-bottom:14px;color:var(--gold-soft);font-size:1.1rem}
+.claim ol{list-style:none;counter-reset:step;margin:0}
+.claim li{counter-increment:step;position:relative;padding-left:46px;margin-bottom:12px;font-size:.95rem}
+.claim li:last-child{margin-bottom:0}
+.claim li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--purple-deep);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.claim b{color:#fff}
+.warn{background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:.88rem;margin:16px 0;color:#78350F}
+.empty{background:#fff;border:1px dashed #C4B5FD;border-radius:18px;padding:28px;text-align:center;color:var(--mut);margin:18px 0}
+.logbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:22px 0;box-shadow:0 2px 8px rgba(46,16,101,.05)}
+.logbox h2{font-size:1.1rem;margin-bottom:8px;color:var(--purple-mid)}
+.logline{font-size:.9rem;color:var(--body);padding:6px 0;border-bottom:1px dashed var(--line)}
+.logline:last-of-type{border-bottom:none}
+.logline b{color:var(--ink)}
+.intro{margin:6px 0 4px}
+.intro h2{font-size:1.2rem;margin:0 0 10px}
+.intro p{font-size:.95rem;color:var(--body);margin-bottom:12px}
+.intro a{color:var(--purple);font-weight:700}
+.links{margin:18px 0}
+details{margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;color:var(--purple-mid)}
+details p{margin-top:8px;font-size:.93rem;color:var(--body)}
+.faq{margin:26px 0}
+.faq h2{margin-bottom:12px}
+footer{background:var(--purple-deep);margin-top:34px;padding:26px 0 40px;font-size:.82rem;color:#C4B5FD}
+footer a{color:#C4B5FD;margin-right:14px;text-decoration:none}
+footer a:hover{color:#fff}
+.disc{margin-top:12px;font-size:.76rem;color:#8B7BB8}
+.jump{font-size:.9rem;margin:14px 0}
+.jump a{color:var(--purple);margin-right:12px;text-decoration:none;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--purple-mid);position:sticky;top:0;color:#fff}
+td.cost{color:var(--gold-deep);font-weight:700;white-space:nowrap}
+tr.anchor td{background:var(--gold-bg);color:var(--gold-deep);font-weight:700}
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:20px 0}
+.note h3{color:var(--purple-mid);margin-bottom:8px;font-size:1.05rem}
+.note p{margin:0 0 8px;font-size:.95rem}
+.note p:last-child{margin:0}
+.note ul{margin:4px 0 0 20px;font-size:.95rem;color:var(--body)}
+.note li{margin-bottom:6px}
+.cta{background:var(--lav);border:1px solid var(--gold);border-radius:18px;padding:20px;text-align:center;margin:26px 0}
+.cta a{display:inline-block;background:var(--gold);color:var(--purple-deep);font-weight:800;text-decoration:none;padding:14px 28px;border-radius:999px;margin-top:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:20px 0}
+.box b{color:var(--ink)}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.kv h3{margin-bottom:8px;font-size:1.02rem;color:var(--purple-mid)}
+.kv p{margin:0;font-size:.95rem}
+.kv ul{margin:4px 0 0 20px;font-size:.95rem}
+.kv li{margin-bottom:6px}
+.meth{margin:18px 0}
+.meth h3{margin-bottom:8px;font-size:1.02rem;color:var(--ink)}
+.meth h3 span{color:var(--mut);font-weight:600}
+.meth p{margin:0;font-size:.95rem}
+.meth a{color:var(--purple);font-weight:700}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.step h3{margin-bottom:8px;color:var(--purple-mid)}
+.step p{margin:0;font-size:.95rem}
+.rules{background:var(--lav);border:1px solid var(--purple);border-radius:18px;padding:18px;margin:20px 0}
+.rules h3{margin-bottom:8px;color:var(--purple-mid)}
+.rules ol{margin-left:20px;font-size:.93rem}
+.rules li{margin-bottom:6px}
+.limits,.scam{background:var(--gold-bg);border:1px solid var(--gold);border-radius:18px;padding:18px;margin:20px 0}
+.limits h3,.scam h3{margin-bottom:8px;color:#78350F}
+.limits ul,.scam ul{margin-left:20px;font-size:.93rem;color:#78350F}
+.limits li,.scam li{margin-bottom:6px}
+.err{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.err h3{margin-bottom:8px;color:var(--ink)}
+.err .why{font-size:.95rem;margin-bottom:6px}
+.err .fix{color:var(--body);font-size:.95rem}
+.err .fix b{color:var(--purple-mid)}
+ol.steps{list-style:none;counter-reset:step;margin:18px 0}
+ol.steps li{counter-increment:step;position:relative;padding-left:46px;margin-bottom:12px;font-size:.95rem}
+ol.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--purple-deep);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.mail{font-size:1.15rem;font-weight:700;color:var(--ink)}
+.vsearch{display:flex;gap:10px;align-items:center;margin:16px 0 6px;flex-wrap:wrap}
+.vsearch input{flex:1;min-width:220px;padding:12px 16px;border:2px solid var(--gold);border-radius:999px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);outline:none}
+.vsearch input:focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--lav)}
+.vsearch span{font-size:.85rem;color:var(--mut);font-weight:600}
+@media (max-width:520px){.bigtotal{font-size:2.6rem}.collect{padding:8px 12px;font-size:.8rem}.coin{width:44px;height:44px;font-size:1.25rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Coin Master Free Spins Daily","url":"https://coinmasterfreespinsdaily.com/","description":"Independent fan site publishing verified daily Coin Master free spins links."}</script>
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="/">Coin Master <span>Free Spins</span></a>
+<a class="brand" href="/">🪙 Coin Master <span>Free Spins</span></a>
 <nav><a href="/">Today's Spins</a><a href="/how-to-get-free-spins/">How to Get Free Spins</a><a href="/methodology/">How We Verify</a></nav>
 </div></header>
 <main><div class="wrap">
