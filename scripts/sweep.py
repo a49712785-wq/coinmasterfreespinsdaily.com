@@ -21,6 +21,17 @@ Corroboration (owner rule, adapted from Match Masters Oct 29 2026):
   Anything else goes on the HOLD list (rechecked next sweep, dropped
   quietly when its ~3-day window ends). Single-source items NEVER publish.
 
+CMD discovery (owner decision Nov 30 2026 — the first-hand audit proved
+  every coinmaster-daily.com link resolves HTTP 200 to a genuine Moon
+  Active campaign code, so CMD is a trusted source, not just a
+  corroborator): a code found ONLY on CMD also publishes — its ?gift= URL
+  is resolved to the campaign code and the built official URL must return
+  HTTP 200 — provided the gift still has at least one full day of life
+  left (gift date + 3 days > today). Gifts expiring today are HELD, never
+  added. Gift IDs attach to live links ONLY by resolution, never by
+  timestamp inference (Nov 30 lesson: the inferred 2217691 pairing was
+  wrong; resolution proved it is the Nov 27 email code).
+
 Public copy NEVER says "tracker"/"corroborated" — published links are
 tagged "official gift link" only. No typed redeem codes exist for Coin
 Master; mycoinmaster's "100K spins" strings are ignored, never published.
@@ -36,6 +47,7 @@ import json
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -99,6 +111,25 @@ def liveness(url, timeout=20):
         return False, 'error'
 
 
+def resolve_cmd_gift(gift_id, timeout=20):
+    """Follow a coinmaster-daily.com ?gift= URL to the official reward URL.
+    Returns (gift_id, campaign code or None, ok). The resolution itself is
+    the verification: ok only when the final URL is on rewards.coinmaster.com
+    with HTTP 200 and a c= campaign code."""
+    r = subprocess.run(['curl', '-s', '-L', '-o', '/dev/null', '-w',
+                        '%{http_code}|%{url_effective}', '--max-time',
+                        str(timeout), '-A', UA,
+                        f'https://coinmaster-daily.com/?gift={gift_id}'],
+                       capture_output=True, text=True)
+    try:
+        code, final = r.stdout.strip().split('|', 1)
+    except ValueError:
+        return gift_id, None, False
+    m = re.search(r'[?&]c=(pe_[A-Za-z0-9_]+)', final)
+    ok = int(code) == 200 and 'rewards.coinmaster.com' in final and bool(m)
+    return gift_id, (m.group(1) if m else None), ok
+
+
 # ---------- parsers (each returns a list of dicts) ----------
 
 def parse_levvvel(html):
@@ -130,10 +161,11 @@ def parse_cmd(html):
     pat = re.compile(
         r'data-id="(\d+)"[\s\S]{0,800}?'
         r'fs-bonus">(\d+) spins[\s\S]{0,800}?'
-        r'fs-clicks">(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}')
-    for gid, amount, date in pat.findall(html):
+        r'fs-clicks">(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})')
+    for gid, amount, posted in pat.findall(html):
         out.append({'gift_id': int(gid), 'amount': int(amount),
-                    'date': datetime.strptime(date, '%Y-%m-%d').date(),
+                    'date': datetime.strptime(posted[:10], '%Y-%m-%d').date(),
+                    'posted_at': posted,
                     'source': 'coinmaster-daily'})
     return out
 
@@ -326,8 +358,87 @@ def run_sweep(dry_run):
         kept_holds.append(h)
     data['holds'] = kept_holds
 
+    # 3b. Coin Master Daily discovery (owner decision Nov 30 2026 — the
+    # first-hand audit proved every CMD link resolves to a genuine Moon
+    # Active code). Resolve every in-window CMD gift not already attached
+    # to a live link; attach its ID to the matching live link BY RESOLUTION
+    # only, and publish CMD-only codes that still have at least one full
+    # day of life left. Gifts expiring today are HELD, never added.
+    cmd_new, cmd_attached = [], []
+    known_codes = set(known) | {e['code'] for e in new_links + held_promoted}
+    known_cmd_ids = {l.get('cmd_gift_id') for l in all_links(data)
+                     if l.get('cmd_gift_id')}
+    to_resolve = [c for c in cmd
+                  if c['gift_id'] not in known_cmd_ids
+                  and c['date'] + timedelta(days=EXPIRY_DAYS) >= today]
+    resolved = {}
+    if to_resolve:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for gid, code, ok in ex.map(resolve_cmd_gift,
+                                        [c['gift_id'] for c in to_resolve]):
+                if code:
+                    resolved[gid] = (code, ok)
+    cmd_by_gid = {c['gift_id']: c for c in cmd}
+    held_codes = {h.get('code') for h in data.get('holds', [])}
+    for gid, (code, res_ok) in resolved.items():
+        gift = cmd_by_gid[gid]
+        if code in known_codes:
+            link = known.get(code) or next(
+                (e for e in new_links + held_promoted if e['code'] == code), None)
+            if link is not None and not link.get('cmd_gift_id'):
+                link['cmd_gift_id'] = gid
+                link['cmd_time'] = gift['posted_at']
+                cmd_attached.append(code)
+            continue
+        # CMD-only candidate
+        if gift['date'] + timedelta(days=EXPIRY_DAYS) <= today:
+            if code not in held_codes:
+                held_new.append({'code': code, 'amount': gift['amount'],
+                                 'drop_date': str(gift['date']),
+                                 'reason': 'CMD-only, expires today — held',
+                                 'source': 'coinmaster-daily'})
+            continue
+        lev_hit = next((i for i in lev if i['code'] == code), None)
+        mcm_hit = mcm_by_code.get(code)
+        if (lev_hit and lev_hit['amount'] != gift['amount']) or \
+           (mcm_hit and mcm_hit['amount'] != gift['amount']):
+            if code not in held_codes:
+                held_new.append({'code': code, 'amount': gift['amount'],
+                                 'drop_date': str(gift['date']),
+                                 'reason': 'amount conflict with Levvvel/mycoinmaster — held',
+                                 'source': 'coinmaster-daily'})
+            continue
+        if not res_ok:
+            if code not in held_codes:
+                held_new.append({'code': code, 'amount': gift['amount'],
+                                 'drop_date': str(gift['date']),
+                                 'reason': 'CMD gift does not resolve to the official host — held',
+                                 'source': 'coinmaster-daily'})
+            continue
+        url = build_url(code)
+        ok, status = liveness(url)
+        if not ok:
+            if code not in held_codes:
+                held_new.append({'code': code, 'amount': gift['amount'],
+                                 'drop_date': str(gift['date']),
+                                 'reason': f'dead on official host ({status})',
+                                 'source': 'coinmaster-daily'})
+            continue
+        entry = {'code': code, 'amount': gift['amount'],
+                 'channel': PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
+                 'drop_date': str(gift['date']), 'posted_at': gift['posted_at'],
+                 'checked_at': now.strftime('%Y-%m-%dT%H:%M'), 'last_status': 'ok',
+                 'source': 'official gift link', 'url': url, 'source_url': url,
+                 'sources': ['coinmaster-daily'],
+                 'cmd_gift_id': gid, 'cmd_time': gift['posted_at']}
+        cmd_new.append(entry)
+        known_codes.add(code)
+    if cmd_new:
+        data['holds'] = [h for h in data.get('holds', [])
+                         if h.get('code') not in {e['code'] for e in cmd_new}]
+
     # 4. add new + promoted links into day buckets
-    for entry in new_links + held_promoted:
+    for entry in new_links + held_promoted + cmd_new:
         bucket = next((d for d in data.setdefault('days', [])
                        if d.get('date') == entry['drop_date']), None)
         if bucket is None:
@@ -360,11 +471,13 @@ def run_sweep(dry_run):
             dead.append(l.get('code'))
 
     # change detection: new links, prunes, or a new day (rollover)
-    changed = bool(new_links or held_promoted or pruned or today_str not in log_dates)
+    changed = bool(new_links or held_promoted or cmd_new or pruned or today_str not in log_dates)
     report.update({
         'new': [{'code': e['code'], 'amount': e['amount'],
                  'drop_date': e['drop_date'], 'sources': e['sources']}
-                for e in new_links + held_promoted],
+                for e in new_links + held_promoted + cmd_new],
+        'cmd_discovered': len(cmd_new),
+        'cmd_attached': len(cmd_attached),
         'held_new': held_new,
         'mcm_amount_conflicts': mcm_conflicts,
         'holds_total': len(data['holds']),
@@ -381,11 +494,15 @@ def run_sweep(dry_run):
         return report
 
     # real run: persist data + log, rebuild + push only if changed
+    # A code published by THIS run must never be re-recorded as a hold
+    # (the §2 backfill holds for it are stale the moment CMD publishes it).
+    published = {e['code'] for e in new_links + held_promoted + cmd_new}
     new_held = [h for h in held_new
-                if h['code'] not in {x.get('code') for x in data['holds']}]
+                if h['code'] not in {x.get('code') for x in data['holds']}
+                and h['code'] not in published]
     if new_held:
         data['holds'].extend([{**h, 'first_seen': now.strftime('%Y-%m-%dT%H:%M'),
-                               'source': 'levvvel'} for h in new_held])
+                               'source': h.get('source', 'levvvel')} for h in new_held])
     save_data(data, now)
 
     push_result = 'skipped (no change)'
@@ -397,21 +514,31 @@ def run_sweep(dry_run):
             push_result = 'FAILED (build)'
         else:
             subprocess.run(['git', 'add', '-A'], cwd=ROOT, capture_output=True)
-            n_new = len(new_links) + len(held_promoted)
+            n_new = len(new_links) + len(held_promoted) + len(cmd_new)
             msg = (f"sweep: {n_new} new link(s), {len(pruned)} pruned — {today_str}"
                    if n_new or pruned else f"sweep: rollover, no new drops — {today_str}")
-            subprocess.run(['git', 'commit', '-qm', msg], cwd=ROOT, capture_output=True)
-            p = subprocess.run(['git', '-c',
-                                'credential.helper=/home/hatch/.github-credential-helper.sh',
-                                'push', 'origin', 'main'],
-                               cwd=ROOT, capture_output=True, text=True)
-            push_result = 'ok' if p.returncode == 0 else 'FAILED: ' + p.stderr.strip()[:200]
+            c = subprocess.run(['git', 'commit', '-qm', msg], cwd=ROOT,
+                               capture_output=True, text=True)
+            if c.returncode != 0:
+                # A failed commit must NEVER read as a successful push:
+                # `git push` with nothing new returns 0 ("Everything
+                # up-to-date"), so skip the push and say so plainly.
+                push_result = ('FAILED (commit): ' +
+                               (c.stderr.strip()[:200] or c.stdout.strip()[:200] or
+                                'commit failed'))
+            else:
+                p = subprocess.run(['git', '-c',
+                                    'credential.helper=/home/hatch/.github-credential-helper.sh',
+                                    'push', 'origin', 'main'],
+                                   cwd=ROOT, capture_output=True, text=True)
+                push_result = 'ok' if p.returncode == 0 else 'FAILED: ' + p.stderr.strip()[:200]
     report['push'] = push_result
 
     line = (f"{now.strftime('%Y-%m-%d %H:%M')} PKT sweep: "
             f"levvvel={len(lev)} cmd={len(cmd)} mcm={len(mcm)} xpd={len(xpd)} | "
-            f"new={len(new_links) + len(held_promoted)} "
-            f"({sum(e['amount'] for e in new_links + held_promoted)} spins) | "
+            f"new={len(new_links) + len(held_promoted) + len(cmd_new)} "
+            f"({sum(e['amount'] for e in new_links + held_promoted + cmd_new)} spins) | "
+            f"cmd_new={len(cmd_new)} cmd_attached={len(cmd_attached)} | "
             f"held+={len(new_held)} held_total={len(data['holds'])} | "
             f"pruned={len(pruned)} | dead_live={dead} | "
             f"live={len(live_now)} ({report['live_spins']} spins) | push={push_result}")

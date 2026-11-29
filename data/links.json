@@ -5,7 +5,7 @@
       "links": [
         {
           "amount": 100,
-          "checked_at": "2026-11-30T03:04",
+          "checked_at": "2026-11-30T03:30",
           "label": "Free Spins",
           "last_status": "ok",
           "posted_at": "2026-11-29T12:00",
@@ -24,7 +24,7 @@
         },
         {
           "amount": 50,
-          "checked_at": "2026-11-30T03:04",
+          "checked_at": "2026-11-30T03:30",
           "label": "Free Spins",
           "last_status": "ok",
           "posted_at": "2026-11-29T12:00",
@@ -38,12 +38,12 @@
             "levvvel",
             "coinmaster-daily"
           ],
-          "cmd_gift_id": null,
-          "cmd_time": null
+          "cmd_gift_id": 2217936,
+          "cmd_time": "2026-11-29 07:00:03"
         },
         {
           "amount": 300,
-          "checked_at": "2026-11-30T03:04",
+          "checked_at": "2026-11-30T03:30",
           "label": "Free Spins",
           "last_status": "ok",
           "posted_at": "2026-11-29T12:00",
@@ -57,12 +57,12 @@
             "levvvel",
             "coinmaster-daily"
           ],
-          "cmd_gift_id": null,
-          "cmd_time": null
+          "cmd_gift_id": 2217937,
+          "cmd_time": "2026-11-29 07:00:07"
         },
         {
           "amount": 50,
-          "checked_at": "2026-11-30T03:04",
+          "checked_at": "2026-11-30T03:30",
           "label": "Free Spins",
           "last_status": "ok",
           "posted_at": "2026-11-29T12:00",
@@ -76,12 +76,12 @@
             "levvvel",
             "coinmaster-daily"
           ],
-          "cmd_gift_id": null,
-          "cmd_time": null
+          "cmd_gift_id": 2217938,
+          "cmd_time": "2026-11-29 07:00:12"
         },
         {
           "amount": 50,
-          "checked_at": "2026-11-30T03:04",
+          "checked_at": "2026-11-30T03:30",
           "label": "Free Spins",
           "last_status": "ok",
           "posted_at": "2026-11-29T12:00",
@@ -95,12 +95,12 @@
             "levvvel",
             "coinmaster-daily"
           ],
-          "cmd_gift_id": null,
-          "cmd_time": null
+          "cmd_gift_id": 2217944,
+          "cmd_time": "2026-11-29 07:30:06"
         },
         {
           "amount": 50,
-          "checked_at": "2026-11-30T03:04",
+          "checked_at": "2026-11-30T03:30",
           "label": "Free Spins",
           "last_status": "ok",
           "posted_at": "2026-11-29T12:00",
@@ -114,12 +114,12 @@
             "levvvel",
             "coinmaster-daily"
           ],
-          "cmd_gift_id": null,
-          "cmd_time": null
+          "cmd_gift_id": 2217945,
+          "cmd_time": "2026-11-29 07:30:10"
         },
         {
           "amount": 50,
-          "checked_at": "2026-11-30T03:04",
+          "checked_at": "2026-11-30T03:30",
           "label": "Free Spins",
           "last_status": "ok",
           "posted_at": "2026-11-29T12:00",
@@ -133,12 +133,12 @@
             "levvvel",
             "coinmaster-daily"
           ],
-          "cmd_gift_id": null,
-          "cmd_time": null
+          "cmd_gift_id": 2217946,
+          "cmd_time": "2026-11-29 08:00:08"
         },
         {
           "amount": 100,
-          "checked_at": "2026-11-30T03:04",
+          "checked_at": "2026-11-30T03:30",
           "label": "Free Spins",
           "last_status": "ok",
           "posted_at": "2026-11-29T12:00",
@@ -156,9 +156,150 @@
           "cmd_time": "2026-11-29 06:00:03"
         }
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "links": [
+        {
+          "code": "pe_EMAILZXlYZk_20261127",
+          "amount": 100,
+          "channel": "Email",
+          "drop_date": "2026-11-28",
+          "posted_at": "2026-11-28 08:30:02",
+          "checked_at": "2026-11-30T03:30",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_EMAILZXlYZk_20261127&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=EMAIL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_EMAILZXlYZk_20261127&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=EMAIL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "coinmaster-daily"
+          ],
+          "cmd_gift_id": 2217691,
+          "cmd_time": "2026-11-28 08:30:02"
+        },
+        {
+          "code": "pe_FCBKINCWq_20261128",
+          "amount": 50,
+          "channel": "Facebook",
+          "drop_date": "2026-11-28",
+          "posted_at": "2026-11-28 08:00:07",
+          "checked_at": "2026-11-30T03:30",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBKINCWq_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBKINCWq_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "coinmaster-daily"
+          ],
+          "cmd_gift_id": 2217682,
+          "cmd_time": "2026-11-28 08:00:07"
+        },
+        {
+          "code": "pe_FCBYhbtdR_20261128",
+          "amount": 50,
+          "channel": "Facebook",
+          "drop_date": "2026-11-28",
+          "posted_at": "2026-11-28 07:30:20",
+          "checked_at": "2026-11-30T03:30",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBYhbtdR_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBYhbtdR_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "coinmaster-daily"
+          ],
+          "cmd_gift_id": 2217681,
+          "cmd_time": "2026-11-28 07:30:20"
+        },
+        {
+          "code": "pe_INSqsPYFe_20261128",
+          "amount": 50,
+          "channel": "Instagram",
+          "drop_date": "2026-11-28",
+          "posted_at": "2026-11-28 07:30:15",
+          "checked_at": "2026-11-30T03:30",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_INSqsPYFe_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=INS&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_INSqsPYFe_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=INS&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "coinmaster-daily"
+          ],
+          "cmd_gift_id": 2217680,
+          "cmd_time": "2026-11-28 07:30:15"
+        },
+        {
+          "code": "pe_TWIeNIzeN_20261128",
+          "amount": 50,
+          "channel": "X",
+          "drop_date": "2026-11-28",
+          "posted_at": "2026-11-28 07:30:11",
+          "checked_at": "2026-11-30T03:30",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_TWIeNIzeN_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=TWI&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_TWIeNIzeN_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=TWI&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "coinmaster-daily"
+          ],
+          "cmd_gift_id": 2217679,
+          "cmd_time": "2026-11-28 07:30:11"
+        },
+        {
+          "code": "pe_CHATBjqGZts_20261128",
+          "amount": 300,
+          "channel": "Chat",
+          "drop_date": "2026-11-28",
+          "posted_at": "2026-11-28 07:30:07",
+          "checked_at": "2026-11-30T03:30",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_CHATBjqGZts_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=CHAT&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_CHATBjqGZts_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=CHAT&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "coinmaster-daily"
+          ],
+          "cmd_gift_id": 2217678,
+          "cmd_time": "2026-11-28 07:30:07"
+        },
+        {
+          "code": "pe_LINEJZuWXr_20261128",
+          "amount": 50,
+          "channel": "LINE",
+          "drop_date": "2026-11-28",
+          "posted_at": "2026-11-28 07:30:03",
+          "checked_at": "2026-11-30T03:30",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_LINEJZuWXr_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=LINE&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_LINEJZuWXr_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=LINE&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "coinmaster-daily"
+          ],
+          "cmd_gift_id": 2217677,
+          "cmd_time": "2026-11-28 07:30:03"
+        },
+        {
+          "code": "pe_HELPcZXPqm_20261128",
+          "amount": 100,
+          "channel": "Support",
+          "drop_date": "2026-11-28",
+          "posted_at": "2026-11-28 06:30:03",
+          "checked_at": "2026-11-30T03:30",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_HELPcZXPqm_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=HELP&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_HELPcZXPqm_20261128&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=HELP&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "coinmaster-daily"
+          ],
+          "cmd_gift_id": 2217668,
+          "cmd_time": "2026-11-28 06:30:03"
+        }
+      ]
     }
   ],
-  "updated": "2026-11-30T03:04",
+  "updated": "2026-11-30T03:30",
   "holds": [
     {
       "code": null,
@@ -168,7 +309,7 @@
       "drop_date": "2026-11-29",
       "first_seen": "2026-11-29T23:40",
       "source": "facebook",
-      "reason": "single-source official FB post, amount unknown, code unmatchable \u2014 may be a 9th Nov 29 link or a duplicate; needs browser check of the post"
+      "reason": "single-source official FB post, amount unknown, code unmatchable — may be a 9th Nov 29 link or a duplicate; needs browser check of the post"
     },
     {
       "code": null,
@@ -181,74 +322,10 @@
       "reason": "amount stated (500) but code unmatchable; may duplicate Nov 27's 500 (pe_CHATBjCwhBy_20261127); needs browser check"
     },
     {
-      "code": "pe_LINEJZuWXr_20261128",
-      "amount": 50,
-      "drop_date": "2026-11-28",
-      "reason": "older-day backfill \u2014 held for owner decision",
-      "first_seen": "2026-11-30T03:04",
-      "source": "levvvel"
-    },
-    {
-      "code": "pe_CHATBjqGZts_20261128",
-      "amount": 300,
-      "drop_date": "2026-11-28",
-      "reason": "older-day backfill \u2014 held for owner decision",
-      "first_seen": "2026-11-30T03:04",
-      "source": "levvvel"
-    },
-    {
-      "code": "pe_TWIeNIzeN_20261128",
-      "amount": 50,
-      "drop_date": "2026-11-28",
-      "reason": "older-day backfill \u2014 held for owner decision",
-      "first_seen": "2026-11-30T03:04",
-      "source": "levvvel"
-    },
-    {
-      "code": "pe_INSqsPYFe_20261128",
-      "amount": 50,
-      "drop_date": "2026-11-28",
-      "reason": "older-day backfill \u2014 held for owner decision",
-      "first_seen": "2026-11-30T03:04",
-      "source": "levvvel"
-    },
-    {
-      "code": "pe_FCBYhbtdR_20261128",
-      "amount": 50,
-      "drop_date": "2026-11-28",
-      "reason": "older-day backfill \u2014 held for owner decision",
-      "first_seen": "2026-11-30T03:04",
-      "source": "levvvel"
-    },
-    {
-      "code": "pe_FCBKINCWq_20261128",
-      "amount": 50,
-      "drop_date": "2026-11-28",
-      "reason": "older-day backfill \u2014 held for owner decision",
-      "first_seen": "2026-11-30T03:04",
-      "source": "levvvel"
-    },
-    {
-      "code": "pe_HELPcZXPqm_20261128",
-      "amount": 100,
-      "drop_date": "2026-11-28",
-      "reason": "older-day backfill \u2014 held for owner decision",
-      "first_seen": "2026-11-30T03:04",
-      "source": "levvvel"
-    },
-    {
-      "code": "pe_EMAILZXlYZk_20261127",
-      "amount": 100,
-      "drop_date": "2026-11-27",
-      "reason": "older-day backfill \u2014 held for owner decision",
-      "first_seen": "2026-11-30T03:04",
-      "source": "levvvel"
-    },
-    {
       "code": "pe_LINEVgLERo_20261127",
       "amount": 50,
       "drop_date": "2026-11-27",
-      "reason": "older-day backfill \u2014 held for owner decision",
+      "reason": "older-day backfill — held for owner decision",
       "first_seen": "2026-11-30T03:04",
       "source": "levvvel"
     },
@@ -256,7 +333,7 @@
       "code": "pe_CHATBjCwhBy_20261127",
       "amount": 500,
       "drop_date": "2026-11-27",
-      "reason": "older-day backfill \u2014 held for owner decision",
+      "reason": "older-day backfill — held for owner decision",
       "first_seen": "2026-11-30T03:04",
       "source": "levvvel"
     },
@@ -264,7 +341,7 @@
       "code": "pe_TWIFuicls_20261127",
       "amount": 50,
       "drop_date": "2026-11-27",
-      "reason": "older-day backfill \u2014 held for owner decision",
+      "reason": "older-day backfill — held for owner decision",
       "first_seen": "2026-11-30T03:04",
       "source": "levvvel"
     },
@@ -272,7 +349,7 @@
       "code": "pe_INSUEaoXD_20261127",
       "amount": 50,
       "drop_date": "2026-11-27",
-      "reason": "older-day backfill \u2014 held for owner decision",
+      "reason": "older-day backfill — held for owner decision",
       "first_seen": "2026-11-30T03:04",
       "source": "levvvel"
     },
@@ -280,7 +357,7 @@
       "code": "pe_FCBWvjMCs_20261127",
       "amount": 50,
       "drop_date": "2026-11-27",
-      "reason": "older-day backfill \u2014 held for owner decision",
+      "reason": "older-day backfill — held for owner decision",
       "first_seen": "2026-11-30T03:04",
       "source": "levvvel"
     },
@@ -288,7 +365,7 @@
       "code": "pe_FCBsyKthl_20261127",
       "amount": 50,
       "drop_date": "2026-11-27",
-      "reason": "older-day backfill \u2014 held for owner decision",
+      "reason": "older-day backfill — held for owner decision",
       "first_seen": "2026-11-30T03:04",
       "source": "levvvel"
     },
@@ -296,7 +373,7 @@
       "code": "pe_HELPYYfCrz_20261127",
       "amount": 100,
       "drop_date": "2026-11-27",
-      "reason": "older-day backfill \u2014 held for owner decision",
+      "reason": "older-day backfill — held for owner decision",
       "first_seen": "2026-11-30T03:04",
       "source": "levvvel"
     }
