@@ -203,9 +203,9 @@ def build():
         html = re.sub(pat, repl, html, count=1, flags=re.S)
 
     # 1. title date (3x: <title>, og:title, twitter:title)
-    n = len(re.findall(r"Coin Master Free Spins Today \(Nov \d+\)", html))
+    n = len(re.findall(r"Coin Master Free Spins Today \([A-Z][a-z]{2} \d+\)", html))
     assert n == 3, f"title anchor found {n}x (expected 3)"
-    html = re.sub(r"Coin Master Free Spins Today \(Nov \d+\)",
+    html = re.sub(r"Coin Master Free Spins Today \([A-Z][a-z]{2} \d+\)",
                   f"Coin Master Free Spins Today ({fmt_short(today)})", html)
     # 2. hero block (no nested divs inside it)
     sub_once(r'<div class="hero">.*?</div>',
