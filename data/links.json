@@ -647,6 +647,17 @@
       "source": "instagram",
       "source_url": "https://www.instagram.com/coinmasterofficial",
       "reason": "IG bio Free Reward link rotated i5jlh -> Pzk5F (seen ~20:00 PKT Dec 1); 307s to coinmaster://linkhub-v2 app deep link only (link name \"IG free spins -0112\"), no pe_ code, amount unknown; needs tracker pickup or browser resolution"
+    },
+    {
+      "code": null,
+      "short": "d10xl.com/coinmaster/48dtW",
+      "amount": null,
+      "channel": "Facebook",
+      "drop_date": "2026-12-01",
+      "first_seen": "2026-12-01T23:55",
+      "source": "facebook",
+      "source_url": "https://www.facebook.com/coinmaster/posts/pfbid0R7mcerUfwXM9xMMm8BP3LCwX81YEBDexwSGqx18nG5324PFxE6i9LRzd2DSpCUsFl",
+      "reason": "official FB 'MATH MASTER' post ~20:53 PKT Dec 1; 307s to coinmaster://linkhub-v2 JWT deep link only, no pe_ code, amount unknown — post's 3000 spins is a comment-contest prize, not the link amount; needs tracker pickup or browser resolution"
     }
   ]
 }
