@@ -12,8 +12,10 @@ Usage:
   TZ=Asia/Karachi python3 scripts/make_reel.py --test     # synthetic test reel
   python3 scripts/make_reel.py --data /tmp/links.json --out-root /tmp/packs
 
-Output: brand/reels/daily/YYYY-MM-DD/{reel.mp4, caption.txt, comment.txt,
-youtube.txt} — same layout as Match Masters.
+Output: brand/reels/daily/YYYY-MM-DD/{reel.mp4, caption.txt,
+youtube.txt} — NO comment.txt is ever written (owner rule Dec 5 2026:
+site link ONLY in the description, no coin links anywhere, no first
+comment at all).
 
 Rules (standing — do not weaken):
 - BREAKING-ONLY: a reel exists ONLY for genuine new drops TODAY (PKT). Links
@@ -25,16 +27,14 @@ Rules (standing — do not weaken):
   full day total.
 - Cap 4 link cards in the video (MM rule). If today dropped more than 4, the
   video shows the LATEST 4 + a "+N MORE ON THE SITE" segment; the first
-  comment still lists ALL of today's links (the claim path must be complete).
+  site carries the full list (the claim path must be complete).
 - Dates anchored to Asia/Karachi ALWAYS (MM lesson: the VM system date is UTC;
   a bare date.today() puts overnight runs in the wrong folder).
   TZ=Asia/Karachi on the command line is belt-and-braces; the script itself
   uses ZoneInfo("Asia/Karachi").
-- Regenerations overwrite comment.txt (MM lesson): this script re-reads every
-  pack file after writing and verifies the comment links against the data
-  (see verify_pack). Hand-corrections to comment.txt are LOST on regeneration
-  — fix the DATA, not the txt, and re-check the comment link after every
-  regeneration.
+- No comment.txt ever exists: verify_pack asserts it is absent (a stale one
+  left in the output dir is deleted on every build). Fix the DATA, not the
+  txt files, and re-check the caption after every regeneration.
 - Video: 1080x1920, Purple & Gold. No base gameplay video exists for CM, so
   the background is generated in-script with PIL (purple gradient + gold
   coins, cached at brand/reel-base/cm-bg.png) and given slow-zoom motion via
@@ -42,8 +42,10 @@ Rules (standing — do not weaken):
   only in video text (the drawtext font has no emoji glyphs); emoji live
   only in the txt files.
 - Audio: a silent AAC track (the PNG input has no audio stream).
-- Content policy: caption leads with the site URL (hero CTA) + points to the
-  first comment; first comment carries the DIRECT spin links + site link.
+- Content policy (owner rule Dec 5 2026 — CM Facebook is site-link-only):
+  caption = one hook line + site link + 3 hashtags, NOTHING else; NO first
+  comment is ever posted and NO direct spin link appears anywhere (caption,
+  video, or youtube.txt); the video end frame says "LINK IN DESCRIPTION".
   youtube.txt: FIRST LINE = Short title ending with #shorts, rest = the
   description verbatim (site link only, NEVER direct spin links). Honesty:
   "checked daily", never "verified working in-game". Public tag is exactly
@@ -71,8 +73,6 @@ OUT_ROOT = os.path.join(REPO, "brand", "reels", "daily")
 FONT = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
 SITE_URL = "https://coinmasterfreespinsdaily.com/"
 SITE_HOST = "coinmasterfreespinsdaily.com"
-HASHTAGS = ("#CoinMaster #CoinMasterFreeSpins #FreeSpins "
-            "#CoinMasterDaily #MobileGaming")
 SEG = 2.5          # seconds per text segment
 MAX_CARDS = 4
 PKT = ZoneInfo("Asia/Karachi")
@@ -230,100 +230,67 @@ def make_bg(path):
 
 
 # ---------------------------------------------------------------- pack texts
-def build_caption(rewards, total, n, breaking, overflow):
+def build_caption(total, n, breaking):
+    """Site-link-only caption (owner rule Dec 5 2026): one hook line + the
+    site link + 3 hashtags. No per-link lines, no first-comment pointer,
+    no direct spin link anywhere."""
     if breaking:
-        head = (f"\U0001f195 JUST DROPPED: {total} FREE SPINS in Coin Master "
-                f"({n} new link{'s' if n > 1 else ''}) \u2014 claim FAST! \u23f0")
+        head = (f"\U0001f195 JUST DROPPED: {total} FREE SPINS "
+                f"({n} new link{'s' if n > 1 else ''}) \u2014 official links "
+                f"only, claim fast: {SITE_URL}")
     else:
-        head = (f"\U0001f6a8 {total} FREE SPINS LIVE in Coin Master "
-                f"({n} new link{'s' if n > 1 else ''}) \u2014 "
-                f"claim before they expire! \u23f0")
-    lines = [head, ""]
-    for r in rewards:
-        lines.append(f"\u2705 {r['amount']} Free Spins (via {r['channel']})")
-    if overflow:
-        lines.append(f"\u2795 {overflow} more on the site")
-    lines += [
-        "",
-        "\U0001f4ac Which one did you claim? Tell us in the comments! \U0001f447",
-        "",
-        "\U0001f447 2 ways to claim \u2014 pick what's easy:",
-        f"\U0001f310 All links on our site: {SITE_URL}",
-        "\U0001f4ac OR tap the direct spin links in the FIRST COMMENT",
-        "",
-        "\U0001f465 Tag a friend who plays Coin Master!",
-        "Follow for DAILY free spins \u2705",
-        "",
-        HASHTAGS,
-    ]
-    return "\n".join(lines)
+        head = (f"\U0001f381 {total} FREE SPINS today \u2014 official links "
+                f"only. Claim here: {SITE_URL}")
+    return head + "\n#CoinMaster #FreeSpins #CoinMasterFreeSpins"
 
 
-def build_comment(all_today):
-    lines = ["\U0001f381 Tap to claim (opens in Coin Master):"]
-    nums = ["1\ufe0f\u20e3", "2\ufe0f\u20e3", "3\ufe0f\u20e3", "4\ufe0f\u20e3",
-            "5\ufe0f\u20e3", "6\ufe0f\u20e3", "7\ufe0f\u20e3", "8\ufe0f\u20e3",
-            "9\ufe0f\u20e3", "\U0001f51f"]
-    for i, r in enumerate(all_today):
-        num = nums[i] if i < len(nums) else f"{i + 1}."
-        lines.append(f"{num} {r['amount']} Free Spins: {r['url']}")
-    lines += [
-        "",
-        f"\U0001f310 All daily spins: {SITE_URL}",
-        "Links checked daily \u2014 claim fast, they expire! \u23f0",
-        "\U0001f4ac Claimed yours? Tell us how many spins you got! \U0001f447",
-    ]
-    return "\n".join(lines)
+# NOTE (Dec 5 2026 owner rule): there is NO first comment on CM
+# Facebook — the old comment builder was deleted. No
+# comment.txt is ever written.
 
 
-def build_youtube(rewards, total, n, breaking, overflow):
+def build_youtube(total, n, breaking):
     if breaking:
         title = (f"{total} FREE SPINS ({n} NEW LINKS) JUST DROPPED "
                  f"in Coin Master! #shorts")
     else:
         title = (f"{total} FREE SPINS ({n} NEW LINKS) TODAY "
                  f"in Coin Master! #shorts")
-    caption = build_caption(rewards, total, n, breaking, overflow).replace(
-        "\U0001f4ac OR tap the direct spin links in the FIRST COMMENT\n", "")
-    return f"{title}\n\n{caption}\n\n\U0001f310 {SITE_URL}"
+    # Caption already carries the site link only — reuse it verbatim.
+    return f"{title}\n\n{build_caption(total, n, breaking)}"
 
 
-def verify_pack(out_dir, all_today, total, n):
-    """Re-read the pack files and verify them against the data (MM lesson:
-    regenerations overwrite hand-corrections — the run must re-check the
-    comment link after every regeneration). Returns a list of problems."""
+def verify_pack(out_dir, total, n):
+    """Re-read the pack files and verify them against the CM policy (owner
+    rule Dec 5 2026: site link ONLY, no first comment, no direct spin link
+    anywhere). Returns a list of problems."""
     problems = []
     try:
         caption = open(os.path.join(out_dir, "caption.txt")).read()
-        comment = open(os.path.join(out_dir, "comment.txt")).read()
         youtube = open(os.path.join(out_dir, "youtube.txt")).read()
     except OSError as e:
         return [f"cannot read pack files: {e}"]
+    if os.path.exists(os.path.join(out_dir, "comment.txt")):
+        problems.append("comment.txt exists (no first comment on CM Facebook)")
     if SITE_URL.rstrip("/") not in caption:
         problems.append("caption has no site URL")
+    if caption.count("http") != 1:
+        problems.append("caption must contain exactly one link (the site link)")
     if "rewards.coinmaster.com" in caption:
         problems.append("caption carries a direct spin link (site link only)")
     if "rewards.coinmaster.com" in youtube:
         problems.append("youtube.txt carries a direct spin link (site link only)")
+    if youtube.count("http") != 1:
+        problems.append("youtube.txt must contain exactly one link (the site link)")
     first = youtube.splitlines()[0] if youtube.splitlines() else ""
     if not first.endswith("#shorts"):
         problems.append("youtube.txt first line does not end with #shorts")
     if str(total) not in first:
         problems.append("youtube.txt title lacks the day-total spins")
     for bad in ("tracker", "corroborated"):
-        for name, text in (("caption", caption), ("comment", comment),
-                           ("youtube", youtube)):
+        for name, text in (("caption", caption), ("youtube", youtube)):
             if bad in text.lower():
                 problems.append(f"{name}.txt contains forbidden word '{bad}'")
-    urls_in_comment = re.findall(r"https://rewards\.coinmaster\.com[^\s]+",
-                                 comment)
-    data_urls = {r["url"] for r in all_today}
-    if len(urls_in_comment) != len(all_today):
-        problems.append(
-            f"comment lists {len(urls_in_comment)} links, day total is {len(all_today)}")
-    for u in urls_in_comment:
-        if u not in data_urls:
-            problems.append(f"comment link not in data: {u[:80]}...")
     return problems
 
 
@@ -413,8 +380,8 @@ def main():
                             fontsize_for(f"+{overflow} MORE ON THE SITE"), -100, t, t + SEG))
         filters.append(draw("all of today's links", "white", fontsize_sub("all of today's links"), 60, t, t + SEG))
         t += SEG
-    filters.append(draw("LINK IN 1st COMMENT", "#FFD34D",
-                        fontsize_for("LINK IN 1st COMMENT", 88), -140, t, t + SEG))
+    filters.append(draw("LINK IN DESCRIPTION", "#FFD34D",
+                        fontsize_for("LINK IN DESCRIPTION", 88), -140, t, t + SEG))
     filters.append(draw(SITE_HOST, "white", fontsize_sub(SITE_HOST), 10, t, t + SEG))
     t += SEG
 
@@ -436,22 +403,22 @@ def main():
         print("ERROR: ffmpeg failed\n" + r.stderr[-2000:], file=sys.stderr)
         return 1
 
-    caption = build_caption(shown, total, n, breaking, overflow)
-    comment = build_comment(all_today)
-    youtube = build_youtube(shown, total, n, breaking, overflow)
+    caption = build_caption(total, n, breaking)
+    youtube = build_youtube(total, n, breaking)
     if args.test:
         marker = "--- TEST PACK \u2014 DO NOT PUBLISH (synthetic data) ---"
         caption += "\n\n" + marker
-        comment += "\n\n" + marker
         youtube += "\n\n" + marker
     with open(os.path.join(out_dir, "caption.txt"), "w") as f:
         f.write(caption)
-    with open(os.path.join(out_dir, "comment.txt"), "w") as f:
-        f.write(comment)
     with open(os.path.join(out_dir, "youtube.txt"), "w") as f:
         f.write(youtube)
+    # No comment.txt on CM Facebook — delete a stale one if present.
+    stale = os.path.join(out_dir, "comment.txt")
+    if os.path.exists(stale):
+        os.remove(stale)
 
-    problems = verify_pack(out_dir, all_today, total, n)
+    problems = verify_pack(out_dir, total, n)
     if problems:
         print("ERROR: pack verification failed:", file=sys.stderr)
         for p in problems:
@@ -462,7 +429,7 @@ def main():
           f"{len(shown)} cards, {total_dur:.1f}s)")
     print(f"day total: {n} link{'s' if n != 1 else ''}, {total} spins "
           f"({'breaking' if breaking else 'morning'} mode)")
-    print("pack verified: caption/comment/youtube.txt re-read and checked")
+    print("pack verified: caption/youtube.txt re-read and checked")
     return 0
 
 
