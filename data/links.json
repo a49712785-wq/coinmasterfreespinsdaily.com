@@ -1,6 +1,106 @@
 {
   "days": [
     {
+      "date": "2026-12-07",
+      "links": [
+        {
+          "code": "pe_CHATBOVNDmS_20261207",
+          "amount": 150,
+          "channel": "Chat",
+          "drop_date": "2026-12-07",
+          "posted_at": "2026-12-07T12:00",
+          "checked_at": "2026-12-07T13:59",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_CHATBOVNDmS_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=CHAT&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_CHATBOVNDmS_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=CHAT&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "levvvel",
+            "coinmaster-daily",
+            "mycoinmaster"
+          ],
+          "cmd_gift_id": 2224049,
+          "cmd_time": "2026-12-07 08:00:03"
+        },
+        {
+          "code": "pe_WATSRAVNDd_20261207",
+          "amount": 150,
+          "channel": "Official",
+          "drop_date": "2026-12-07",
+          "posted_at": "2026-12-07T12:00",
+          "checked_at": "2026-12-07T13:59",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_WATSRAVNDd_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=OFFICIAL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_WATSRAVNDd_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=OFFICIAL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "levvvel",
+            "coinmaster-daily",
+            "mycoinmaster"
+          ],
+          "cmd_gift_id": 2224045,
+          "cmd_time": "2026-12-07 07:30:03"
+        },
+        {
+          "code": "pe_FCBDaVHEg_20261207",
+          "amount": 150,
+          "channel": "Facebook",
+          "drop_date": "2026-12-07",
+          "posted_at": "2026-12-07T12:00",
+          "checked_at": "2026-12-07T13:59",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBDaVHEg_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBDaVHEg_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "levvvel",
+            "coinmaster-daily",
+            "mycoinmaster"
+          ],
+          "cmd_gift_id": 2224046,
+          "cmd_time": "2026-12-07 07:30:07"
+        },
+        {
+          "code": "pe_FCBRdAhBQ_20261207",
+          "amount": 150,
+          "channel": "Facebook",
+          "drop_date": "2026-12-07",
+          "posted_at": "2026-12-07T12:00",
+          "checked_at": "2026-12-07T13:59",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBRdAhBQ_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBRdAhBQ_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "levvvel",
+            "coinmaster-daily",
+            "mycoinmaster"
+          ],
+          "cmd_gift_id": 2224047,
+          "cmd_time": "2026-12-07 07:30:11"
+        },
+        {
+          "code": "pe_HELPbKxaQA_20261207",
+          "amount": 100,
+          "channel": "Support",
+          "drop_date": "2026-12-07",
+          "posted_at": "2026-12-07T12:00",
+          "checked_at": "2026-12-07T13:59",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_HELPbKxaQA_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=HELP&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_HELPbKxaQA_20261207&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=HELP&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "levvvel",
+            "coinmaster-daily",
+            "mycoinmaster"
+          ],
+          "cmd_gift_id": 2223950,
+          "cmd_time": "2026-12-07 05:30:03"
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "links": [
         {
@@ -9,7 +109,7 @@
           "channel": "Official",
           "drop_date": "2026-12-06",
           "posted_at": "2026-12-06T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_WATSEzfkrk_20261206&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=OFFICIAL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -28,7 +128,7 @@
           "channel": "Chat",
           "drop_date": "2026-12-06",
           "posted_at": "2026-12-06T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_CHATBcsHkEb_20261206&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=CHAT&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -47,7 +147,7 @@
           "channel": "Facebook",
           "drop_date": "2026-12-06",
           "posted_at": "2026-12-06T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBELPULu_20261206&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -66,7 +166,7 @@
           "channel": "Facebook",
           "drop_date": "2026-12-06",
           "posted_at": "2026-12-06T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBwuyaGj_20261206&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -85,7 +185,7 @@
           "channel": "Support",
           "drop_date": "2026-12-06",
           "posted_at": "2026-12-06T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_HELPXnFffr_20261206&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=HELP&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -97,6 +197,25 @@
           ],
           "cmd_gift_id": 2222803,
           "cmd_time": "2026-12-06 05:00:03"
+        },
+        {
+          "code": "pe_EMAILNPxKaG_20261206",
+          "amount": 150,
+          "channel": "Email",
+          "drop_date": "2026-12-06",
+          "posted_at": "2026-12-06T12:00",
+          "checked_at": "2026-12-07T13:59",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_EMAILNPxKaG_20261206&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=EMAIL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "source_url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_EMAILNPxKaG_20261206&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=EMAIL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
+          "sources": [
+            "levvvel",
+            "coinmaster-daily",
+            "mycoinmaster"
+          ],
+          "cmd_gift_id": 2224048,
+          "cmd_time": "2026-12-07 07:30:15"
         }
       ]
     },
@@ -109,7 +228,7 @@
           "channel": "Support",
           "drop_date": "2026-12-05",
           "posted_at": "2026-12-05T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_HELPocbyez_20261205&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=HELP&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -127,7 +246,7 @@
           "channel": "Official",
           "drop_date": "2026-12-05",
           "posted_at": "2026-12-05T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_WATSethKqN_20261205&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=OFFICIAL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -146,7 +265,7 @@
           "channel": "Chat",
           "drop_date": "2026-12-05",
           "posted_at": "2026-12-05T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_CHATBPMxdNu_20261205&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=CHAT&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -165,7 +284,7 @@
           "channel": "Facebook",
           "drop_date": "2026-12-05",
           "posted_at": "2026-12-05T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBlPXEtM_20261205&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -184,7 +303,7 @@
           "channel": "Facebook",
           "drop_date": "2026-12-05",
           "posted_at": "2026-12-05T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBztQzjL_20261205&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -203,7 +322,7 @@
           "channel": "Email",
           "drop_date": "2026-12-05",
           "posted_at": "2026-12-05T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_EMAILeVpjIY_20261205&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=EMAIL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -227,7 +346,7 @@
           "channel": "Support",
           "drop_date": "2026-12-04",
           "posted_at": "2026-12-04T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_HELPchDgbr_20261204&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=HELP&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -245,7 +364,7 @@
           "channel": "Official",
           "drop_date": "2026-12-04",
           "posted_at": "2026-12-04T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_WATSrTdUkD_20261204&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=OFFICIAL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -264,7 +383,7 @@
           "channel": "Chat",
           "drop_date": "2026-12-04",
           "posted_at": "2026-12-04T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_CHATBEBzngm_20261204&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=CHAT&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -283,7 +402,7 @@
           "channel": "Facebook",
           "drop_date": "2026-12-04",
           "posted_at": "2026-12-04T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBTGHzlP_20261204&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -302,7 +421,7 @@
           "channel": "Facebook",
           "drop_date": "2026-12-04",
           "posted_at": "2026-12-04T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_FCBopbiLF_20261204&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=FCB&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -321,7 +440,7 @@
           "channel": "Email",
           "drop_date": "2026-12-04",
           "posted_at": "2026-12-04T12:00",
-          "checked_at": "2026-12-07T09:09",
+          "checked_at": "2026-12-07T13:59",
           "last_status": "ok",
           "source": "official gift link",
           "url": "https://rewards.coinmaster.com/rewards/playonmobile.png?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c=pe_EMAILdmQofX_20261204&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true&af_adset=EMAIL&deep_link_sub1=promotions&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link",
@@ -337,7 +456,7 @@
       ]
     }
   ],
-  "updated": "2026-12-07T09:09",
+  "updated": "2026-12-07T13:59",
   "holds": [
     {
       "code": "pe_EMAILIisyhSG_20261203",
