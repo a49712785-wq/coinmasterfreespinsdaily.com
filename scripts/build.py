@@ -78,7 +78,7 @@ def card(l, today):
     checked = parse_dt(l.get("checked_at", ""))
     checked_s = fmt_time(checked) if checked else ""
     url = l["url"].replace("&", "&amp;")
-    return (f'<a class="gift" href="{url}" rel="nofollow noopener">\n'
+    return (f'<a class="gift" href="{url}" rel="nofollow noopener" data-code="{l["code"]}">\n'
             f'  <div class="top">\n'
             f'    <span class="coin">\U0001f3a1</span>\n'
             f'    <div><div class="reward">Free Spins</div>\n'
