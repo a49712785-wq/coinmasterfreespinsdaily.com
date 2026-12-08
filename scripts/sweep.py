@@ -62,7 +62,7 @@ EXPIRY_DAYS = 3
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
-URL_TMPL = ("https://rewards.coinmaster.com/rewards/playonmobile.png"
+URL_TMPL = ("https://rewards.coinmaster.com/rewards/rewards.html"
             "?deep_link_value=coinmaster%3A%2F%2F&af_xp=social&c={code}"
             "&af_ad=coinmasterfreespinsdaily.com&af_force_deeplink=true"
             "&af_adset={prefix}&deep_link_sub1=promotions"
@@ -100,13 +100,18 @@ def curl(url, timeout=30):
 
 
 def liveness(url, timeout=20):
-    """GET the official URL; ok only on HTTP 200 staying on the official host."""
-    r = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}|%{url_effective}',
+    """GET the official URL; ok only on HTTP 200 staying on the official host
+    AND serving an HTML deep-link page (never an image fallback).
+    Lesson 2026-12-08: the old template pointed at playonmobile.png, which
+    also returns 200 on rewards.coinmaster.com — a bare status check passed
+    a link that only ever showed a banner image and never opened the game."""
+    r = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}|%{url_effective}|%{content_type}',
                         '--max-time', str(timeout), '-A', UA, url],
                        capture_output=True, text=True)
     try:
-        code, final = r.stdout.strip().split('|', 1)
-        return int(code) == 200 and 'rewards.coinmaster.com' in final, code
+        code, final, ctype = r.stdout.strip().split('|', 2)
+        return (int(code) == 200 and 'rewards.coinmaster.com' in final
+                and ctype.startswith('text/html')), code
     except (ValueError, IndexError):
         return False, 'error'
 
