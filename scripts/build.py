@@ -112,6 +112,16 @@ def build():
     today_spins = sum(amt(l) for l in today_links)
     last_drop = max((l["drop_date"] for l in live), default=None)
 
+    # trailing 3 days before today (the "Dec 8 to 10" figure): links that
+    # dropped on those days are all still live, so sum over live links.
+    trail3_days = [today - timedelta(days=i) for i in (3, 2, 1)]
+    trail3_strs = {d.strftime("%Y-%m-%d") for d in trail3_days}
+    trail3_spins = sum(amt(l) for l in live if l.get("drop_date") in trail3_strs)
+    if trail3_days[0].month == trail3_days[-1].month:
+        trail3_label = f"{fmt_short(trail3_days[0])} to {trail3_days[-1].day}"
+    else:
+        trail3_label = f"{fmt_short(trail3_days[0])} to {fmt_short(trail3_days[-1])}"
+
     # ---- status log: upsert today (update in place to keep key order) ----
     entries = {e["date"]: e for e in slog.get("entries", []) if e.get("date")}
     today_entry = entries.get(today_str, {"date": today_str})
@@ -193,6 +203,29 @@ def build():
                 log_lines += (f'<div class="logline"><b>{ds}:</b> No new drops yet \u2014 '
                               f'no live links right now.</div>\n')
 
+    # ---- 2,500-spins section (dynamic totals, re-rendered every build) ----
+    # Copy is the approved Dec 11 draft. Totals come from data/links.json,
+    # never hardcoded; no em dash anywhere in this block.
+    spins2500 = (
+        '<div class="note" id="spins-2500">\n'
+        '<h3>Can you get 2,500 free spins in Coin Master today?</h3>\n'
+        '<p>Short answer: not from one link. No official link gives 2,500 spins in a single tap. '
+        'The biggest official link we have verified is 500 spins, and most daily links give 100 or 150. '
+        'Coin Master has no typed redeem codes either, so a "2,500-spin code" does not exist. '
+        'Any page promising 2,500 spins in one click is not offering a real link.</p>\n'
+        '<p>You can still reach 2,500 spins honestly, by adding things up:</p>\n'
+        '<ol class="steps">\n'
+        f"<li><b>Claim today's links.</b> They add up fast. Today's board totals <b>{total:,}</b> spins "
+        f"across <b>{n_live}</b> links, and {trail3_label} alone totalled <b>{trail3_spins:,}</b>.</li>\n"
+        '<li><b>Play for in-game rewards.</b> Completing a card set pays 500 to 10,000+ spins, and '
+        'tournament milestones pay real spins too. A Wild Carnival milestone lists 2,500 spins on its own.</li>\n'
+        '<li><b>Add regen, friend invites, and events on top.</b> Spins stack, and the game holds up to '
+        '10,000 at a time.</li>\n'
+        '</ol>\n'
+        "<p>So 2,500 spins in a day is real, just not from one link. Claim today's links above, then let the game itself do the rest.</p>\n"
+        '</div>'
+    )
+
     # ---- replace regions in the live file (assert each anchor once) ----
     html = OUT.read_text()
 
@@ -222,6 +255,18 @@ def build():
     # 6. daily spin log lines
     sub_once(r'(<h2>\U0001f4c5 Daily Spin Log</h2>\n).*?(\n</div>\n<div class="logbox">)',
              lambda m: m.group(1) + log_lines.rstrip("\n") + m.group(2), "log")
+    # 7. 2,500-spins section. It lives in the static explainer area right
+    #    after the trust-after block (before the claim box), so no other
+    #    region touches it. First build inserts it; later builds replace
+    #    it in place (never duplicated).
+    if '<div class="note" id="spins-2500">' in html:
+        sub_once(r'<div class="note" id="spins-2500">.*?</div>',
+                 lambda m: spins2500, "2500 section")
+    else:
+        anchor = '</div>\n\n<div class="claim">'
+        n_anchor = html.count(anchor)
+        assert n_anchor == 1, f"2500 insert anchor found {n_anchor}x (expected 1)"
+        html = html.replace(anchor, '</div>\n\n' + spins2500 + '\n\n<div class="claim">', 1)
 
     OUT.write_text(html)
     print(f"built {OUT} ({len(html)} bytes, {n_live} live links, {total} spins, "
