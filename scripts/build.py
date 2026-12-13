@@ -228,22 +228,35 @@ def build():
     LOG.write_text(json.dumps({"entries": ordered}, indent=2) + "\n")
 
     # ---- render dynamic regions ----
+    # Intro (owner, Dec 14 2026): counts live ONLY here, built from live
+    # data — title/meta carry no counts because Google may show them
+    # hours old. Line 1 = batch + board numbers; Lines 2-3 = how to
+    # claim + expiry guidance.
+    batch_links = [l for l in live if l.get("drop_date") == batch_str]
+    bn, bs = len(batch_links), sum(amt(l) for l in batch_links)
     if n_live == 0:
         sub = "No live links right now \u2014 check back after the next official drop."
-    elif today_links:
-        s = "s" if len(today_links) != 1 else ""
-        sub = (f"{len(today_links)} new link{s} today ({today_spins} spins) "
-               f"\u2014 {n_live} verified links live")
+    elif batch == today:
+        s = "s" if bn != 1 else ""
+        sub = (f"{fmt_short(batch)}: {bn} new free spins link{s} worth "
+               f"{bs} spins. {n_live} links ({total:,} spins) are live right now.")
     else:
-        sub = (f"{n_live} verified links live \u2014 latest drops "
-               f"{fmt_short(batch)}")
+        s = "s" if bn != 1 else ""
+        sub = (f"Latest drops {fmt_short(batch)}: {bn} link{s} worth "
+               f"{bs} spins. {n_live} links ({total:,} spins) are still live.")
+    intro2 = ("Open this page on the phone where Coin Master is installed "
+              "and tap Collect on each link.")
+    intro3 = ("Links last about 3 days, so collect the oldest live ones first."
+              if n_live else "")
 
     hero = (f'<div class="hero">\n'
             f'<h1>Coin Master Free Spins Today</h1>\n'
             f'<p class="hero-date">\U0001f4c5 {fmt_long(batch)}</p>\n'
-            f'<p class="bigtotal-line">\U0001fa99 <b>{total}</b> FREE SPINS STILL LIVE</p>\n'
+            f'<p class="bigtotal-line">\U0001fa99 <b>{total:,}</b> FREE SPINS STILL LIVE</p>\n'
             f'<p class="bigtotal-sub">{sub}</p>\n'
-            f'</div>')
+            f'<p class="hero-intro">{intro2}</p>\n'
+            + (f'<p class="hero-intro">{intro3}</p>\n' if intro3 else "")
+            + f'</div>')
 
     # link groups, newest drop date first. The top group is the newest
     # batch: "Today's drops" only when the batch is today's UTC date,
@@ -335,11 +348,14 @@ def build():
         assert n == 1, f"{name}: anchor found {n}x (expected 1)"
         html = re.sub(pat, repl, html, count=1, flags=re.S)
 
-    # 1. title date = newest drop batch (3x: <title>, og:title, twitter:title)
-    n = len(re.findall(r"Coin Master Free Spins Today \([A-Z][a-z]{2} \d+\)", html))
+    # 1. title = batch date, NO counts (3x: <title>, og:title,
+    # twitter:title) — Google may show title/meta hours old, so counts
+    # live only in the intro (owner, Dec 14 2026).
+    n = len(re.findall(r"Coin Master Free Spins Today \([A-Z][a-z]{2} \d+\)[^\"<]*", html))
     assert n == 3, f"title anchor found {n}x (expected 3)"
-    html = re.sub(r"Coin Master Free Spins Today \([A-Z][a-z]{2} \d+\)",
-                  f"Coin Master Free Spins Today ({fmt_short(batch)})", html)
+    html = re.sub(r"Coin Master Free Spins Today \([A-Z][a-z]{2} \d+\)[^\"<]*",
+                  f"Coin Master Free Spins Today ({fmt_short(batch)}): New Official Links",
+                  html)
     # 1b. schema dateModified + og:updated_time = last real update (UTC Z)
     sub_once(r'"dateModified":"[^"]*"', f'"dateModified":"{iso_z(updated)}"',
              "dateModified")
