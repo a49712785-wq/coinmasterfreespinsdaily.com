@@ -59,6 +59,8 @@ COLLOG = GOAL / 'hidden_files' / 'collection.log'
 SNAP = GOAL / 'hidden_files' / 'snapshots'
 PKT = timezone(timedelta(hours=5))
 EXPIRY_DAYS = 3
+RECENT_DAYS = 5  # expired links stay in data this long past expiry so the
+# site can show them greyed under "Recently expired" (owner fix Dec 14)
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
@@ -68,10 +70,10 @@ URL_TMPL = ("https://rewards.coinmaster.com/rewards/rewards.html"
             "&af_adset={prefix}&deep_link_sub1=promotions"
             "&af_dp=coinmaster%3A%2F%2Fpromotions&pid=Reward%20link")
 
-PREFIXES = ['EMAIL', 'LINE', 'CHAT', 'TWI', 'INS', 'FCB', 'HELP']
-PREFIX_CHANNEL = {'EMAIL': 'Email', 'LINE': 'LINE', 'CHAT': 'Chat',
+PREFIXES = ['EMAIL', 'LINE', 'CHATB', 'CHAT', 'TWI', 'INS', 'FCB', 'HELP', 'WATS']
+PREFIX_CHANNEL = {'EMAIL': 'Email', 'LINE': 'LINE', 'CHATB': 'Chat', 'CHAT': 'Chat',
                   'TWI': 'X', 'INS': 'Instagram', 'FCB': 'Facebook',
-                  'HELP': 'Support'}
+                  'HELP': 'Support', 'WATS': 'WhatsApp'}
 FAKE_CODES = ('9buj47f', '8f74jh5', '5d7v5a8', '3k8dg6d', '8j37fbz')
 
 SOURCES = {
@@ -325,6 +327,7 @@ def run_sweep(dry_run):
         entry = {'code': code, 'amount': amount,
                  'channel': PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
                  'drop_date': str(drop), 'posted_at': str(drop) + 'T12:00',
+                 'added_at': now.strftime('%Y-%m-%dT%H:%M'),
                  'checked_at': now.strftime('%Y-%m-%dT%H:%M'), 'last_status': 'ok',
                  'source': 'official gift link', 'url': url, 'source_url': url,
                  'sources': sources, 'cmd_gift_id': None, 'cmd_time': None}
@@ -354,6 +357,7 @@ def run_sweep(dry_run):
                         held_promoted.append({'code': code, 'amount': lev_hit['amount'],
                                               'drop_date': str(lev_hit['drop_date']),
                                               'posted_at': str(lev_hit['drop_date']) + 'T12:00',
+                                              'added_at': now.strftime('%Y-%m-%dT%H:%M'),
                                               'checked_at': now.strftime('%Y-%m-%dT%H:%M'),
                                               'last_status': 'ok', 'source': 'official gift link',
                                               'url': url, 'source_url': url, 'sources': sources,
@@ -432,6 +436,7 @@ def run_sweep(dry_run):
         entry = {'code': code, 'amount': gift['amount'],
                  'channel': PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
                  'drop_date': str(gift['date']), 'posted_at': gift['posted_at'],
+                 'added_at': now.strftime('%Y-%m-%dT%H:%M'),
                  'checked_at': now.strftime('%Y-%m-%dT%H:%M'), 'last_status': 'ok',
                  'source': 'official gift link', 'url': url, 'source_url': url,
                  'sources': ['coinmaster-daily'],
@@ -442,8 +447,16 @@ def run_sweep(dry_run):
         data['holds'] = [h for h in data.get('holds', [])
                          if h.get('code') not in {e['code'] for e in cmd_new}]
 
+    # 3c. Gmail EMAIL-channel watch (owner fix Dec 14): the day's EMAIL
+    # link reaches trackers late; if Moon Active's gift email lands in
+    # the owner's Gmail, publish it first-party the same sweep.
+    seen_codes = ({l.get('code') for l in all_links(data)}
+                  | {e['code'] for e in new_links + held_promoted + cmd_new})
+    email_new, email_holds = gmail_gift_finds(now, today, earliest_new, seen_codes)
+    held_new.extend(email_holds)
+
     # 4. add new + promoted links into day buckets
-    for entry in new_links + held_promoted + cmd_new:
+    for entry in new_links + held_promoted + cmd_new + email_new:
         bucket = next((d for d in data.setdefault('days', [])
                        if d.get('date') == entry['drop_date']), None)
         if bucket is None:
@@ -452,14 +465,17 @@ def run_sweep(dry_run):
         if entry['code'] not in {l.get('code') for l in bucket['links']}:
             bucket['links'].append(entry)
     data['days'] = sorted(data.get('days', []),
-                          key=lambda d: d.get('date', ''), reverse=True)[:4]
+                          key=lambda d: d.get('date', ''), reverse=True)[:10]
 
-    # 5. prune past-window links (pre-sweep live set captured for the diff)
+    # 5. prune past-window links (pre-sweep live set captured for the diff).
+    # Retention (owner fix Dec 14): expired links stay in data for
+    # RECENT_DAYS past expiry so the site shows them greyed under
+    # "Recently expired"; only then are they dropped from data.
     pre_live_codes = {l.get('code') for l in all_links(data)
                       if expiry_date(l.get('drop_date', '')) >= today}
     for d in data['days']:
         d['links'] = [l for l in d['links']
-                      if expiry_date(l.get('drop_date', '')) >= today]
+                      if expiry_date(l.get('drop_date', '')) + timedelta(days=RECENT_DAYS) >= today]
     data['days'] = [d for d in data['days'] if d['links']]
     post_live_codes = {l.get('code') for l in all_links(data)
                        if expiry_date(l.get('drop_date', '')) >= today}
@@ -475,12 +491,31 @@ def run_sweep(dry_run):
         if not ok:
             dead.append(l.get('code'))
 
+    # channel completeness guard (owner fix Dec 14): Coin Master issues
+    # one link per channel daily and EMAIL routinely arrives late.
+    # Record which channels are still missing for today/yesterday so the
+    # gap stays visible in every log line until it closes; sweeps keep
+    # watching and the backfill guard lets yesterday's late EMAIL publish.
+    EXPECTED_CHANNELS = {'WATS', 'CHATB', 'FCB', 'HELP', 'EMAIL'}
+
+    def missing_for(dstr):
+        present = {prefix_of(l.get('code', ''))
+                   for d in data['days'] if d.get('date') == dstr
+                   for l in d['links']}
+        return sorted(EXPECTED_CHANNELS - present)
+
+    missing_today = missing_for(today_str)
+    missing_yesterday = missing_for(str(today - timedelta(days=1)))
+
     # change detection: new links, prunes, or a new day (rollover)
-    changed = bool(new_links or held_promoted or cmd_new or pruned or today_str not in log_dates)
+    changed = bool(new_links or held_promoted or cmd_new or email_new or pruned or today_str not in log_dates)
     report.update({
         'new': [{'code': e['code'], 'amount': e['amount'],
                  'drop_date': e['drop_date'], 'sources': e['sources']}
-                for e in new_links + held_promoted + cmd_new],
+                for e in new_links + held_promoted + cmd_new + email_new],
+        'email_new': len(email_new),
+        'missing_today': missing_today,
+        'missing_yesterday': missing_yesterday,
         'cmd_discovered': len(cmd_new),
         'cmd_attached': len(cmd_attached),
         'held_new': held_new,
@@ -501,7 +536,7 @@ def run_sweep(dry_run):
     # real run: persist data + log, rebuild + push only if changed
     # A code published by THIS run must never be re-recorded as a hold
     # (the §2 backfill holds for it are stale the moment CMD publishes it).
-    published = {e['code'] for e in new_links + held_promoted + cmd_new}
+    published = {e['code'] for e in new_links + held_promoted + cmd_new + email_new}
     new_held = [h for h in held_new
                 if h['code'] not in {x.get('code') for x in data['holds']}
                 and h['code'] not in published]
@@ -510,18 +545,24 @@ def run_sweep(dry_run):
                                'source': h.get('source', 'levvvel')} for h in new_held])
     save_data(data, now)
 
+    # Rebuild on EVERY run (owner fix Dec 14): expiry crossings and fresh
+    # check stamps must publish even when no new link arrived — a quiet
+    # sweep used to leave expired cards on the live board with stale
+    # header counts until the next activation. Push only when the build
+    # actually changed files.
     push_result = 'skipped (no change)'
-    if changed:
-        r = subprocess.run([sys.executable, 'scripts/build.py'], cwd=ROOT,
-                           capture_output=True, text=True)
-        if r.returncode != 0:
-            report['errors'].append('build.py failed: ' + r.stderr.strip()[:200])
-            push_result = 'FAILED (build)'
-        else:
-            subprocess.run(['git', 'add', '-A'], cwd=ROOT, capture_output=True)
-            n_new = len(new_links) + len(held_promoted) + len(cmd_new)
+    r = subprocess.run([sys.executable, 'scripts/build.py'], cwd=ROOT,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        report['errors'].append('build.py failed: ' + r.stderr.strip()[:200])
+        push_result = 'FAILED (build)'
+    else:
+        subprocess.run(['git', 'add', '-A'], cwd=ROOT, capture_output=True)
+        d = subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT)
+        if d.returncode != 0:
+            n_new = len(new_links) + len(held_promoted) + len(cmd_new) + len(email_new)
             msg = (f"sweep: {n_new} new link(s), {len(pruned)} pruned — {today_str}"
-                   if n_new or pruned else f"sweep: rollover, no new drops — {today_str}")
+                   if n_new or pruned else f"sweep: refresh board/stamps — {today_str} {now.strftime('%H:%M')}")
             c = subprocess.run(['git', 'commit', '-qm', msg], cwd=ROOT,
                                capture_output=True, text=True)
             if c.returncode != 0:
@@ -541,11 +582,13 @@ def run_sweep(dry_run):
 
     line = (f"{now.strftime('%Y-%m-%d %H:%M')} PKT sweep: "
             f"levvvel={len(lev)} cmd={len(cmd)} mcm={len(mcm)} xpd={len(xpd)} | "
-            f"new={len(new_links) + len(held_promoted) + len(cmd_new)} "
-            f"({sum(e['amount'] for e in new_links + held_promoted + cmd_new)} spins) | "
-            f"cmd_new={len(cmd_new)} cmd_attached={len(cmd_attached)} | "
+            f"new={len(new_links) + len(held_promoted) + len(cmd_new) + len(email_new)} "
+            f"({sum(e['amount'] for e in new_links + held_promoted + cmd_new + email_new)} spins) | "
+            f"cmd_new={len(cmd_new)} cmd_attached={len(cmd_attached)} email_new={len(email_new)} | "
             f"held+={len(new_held)} held_total={len(data['holds'])} | "
             f"pruned={len(pruned)} | dead_live={dead} | "
+            f"missing_today={','.join(missing_today) or 'none'} "
+            f"missing_yesterday={','.join(missing_yesterday) or 'none'} | "
             f"live={len(live_now)} ({report['live_spins']} spins) | push={push_result}")
     if report['errors']:
         line += ' | ERRORS: ' + '; '.join(report['errors'])
@@ -554,6 +597,71 @@ def run_sweep(dry_run):
         f.write(line + '\n')
     report['log_line'] = line
     return report
+
+
+def gmail_gift_finds(now, today, earliest_new, seen_codes):
+    """First-party EMAIL channel watch (owner fix Dec 14).
+
+    Moon Active's gift email carries the day's pe_EMAIL link, which the
+    trackers surface a day late. Read the owner's Gmail for recent reward
+    emails, extract the campaign code, and return publishable entries.
+    Publishes only with a stated spin amount and a live official URL;
+    anything else becomes a hold for tracker corroboration. Any Gmail
+    failure returns empty — the tracker sweep never depends on Gmail.
+    """
+    finds, holds = [], []
+    cli = '/opt/hatch/bin/hatch_gws_cli'
+    try:
+        r = subprocess.run([cli, 'gmail', '+triage', '--query',
+                            'newer_than:3d (rewards.coinmaster.com OR from:moonactive OR from:coinmaster)',
+                            '--max', '10', '--format', 'json'],
+                           capture_output=True, text=True, timeout=60)
+        msgs = json.loads(r.stdout).get('messages', [])
+    except Exception:
+        return finds, holds
+    for m in msgs[:5]:
+        mid = m.get('id')
+        if not mid:
+            continue
+        try:
+            rr = subprocess.run([cli, 'gmail', '+read', '--id', mid, '--format', 'json'],
+                                capture_output=True, text=True, timeout=60)
+            body = rr.stdout
+        except Exception:
+            continue
+        for code in sorted(set(re.findall(r'c=(pe_[A-Za-z0-9_]+_\d{8})', body))):
+            if code in seen_codes:
+                continue
+            try:
+                drop = datetime.strptime(code[-8:], '%Y%m%d').date()
+            except ValueError:
+                continue
+            if drop + timedelta(days=EXPIRY_DAYS) < today:
+                continue
+            am = re.search(r'(\d{2,4})\s*(?:free\s*)?spins', body, re.I)
+            amount = int(am.group(1)) if am else None
+            if drop < earliest_new or not amount:
+                holds.append({'code': code, 'amount': amount or 0,
+                              'drop_date': str(drop),
+                              'reason': 'email find, amount unstated or older-day — held for tracker corroboration',
+                              'source': 'gmail'})
+                continue
+            url = build_url(code)
+            ok, status = liveness(url)
+            if not ok:
+                holds.append({'code': code, 'amount': amount, 'drop_date': str(drop),
+                              'reason': f'email find dead on official host ({status})',
+                              'source': 'gmail'})
+                continue
+            finds.append({'code': code, 'amount': amount,
+                          'channel': PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
+                          'drop_date': str(drop), 'posted_at': str(drop) + 'T12:00',
+                          'added_at': now.strftime('%Y-%m-%dT%H:%M'),
+                          'checked_at': now.strftime('%Y-%m-%dT%H:%M'), 'last_status': 'ok',
+                          'source': 'official gift link', 'url': url, 'source_url': url,
+                          'sources': ['official-email'], 'cmd_gift_id': None, 'cmd_time': None})
+            seen_codes.add(code)
+    return finds, holds
 
 
 def cmd_add(a):
@@ -591,6 +699,7 @@ def cmd_add(a):
         'code': code, 'amount': int(a.amount),
         'channel': a.channel or PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
         'drop_date': drop, 'posted_at': posted.astimezone(PKT).strftime('%Y-%m-%dT%H:%M'),
+        'added_at': now.strftime('%Y-%m-%dT%H:%M'),
         'checked_at': now.strftime('%Y-%m-%dT%H:%M'), 'last_status': 'ok',
         'source': 'official gift link', 'url': url, 'source_url': a.source_url or url,
         'sources': ['official-' + (a.source or 'post')], 'cmd_gift_id': None, 'cmd_time': None,
@@ -600,7 +709,7 @@ def cmd_add(a):
         bucket = {'date': drop, 'links': []}
         data['days'].append(bucket)
     bucket['links'].append(entry)
-    data['days'] = sorted(data['days'], key=lambda d: d.get('date', ''), reverse=True)[:4]
+    data['days'] = sorted(data['days'], key=lambda d: d.get('date', ''), reverse=True)[:10]
     # a first-party find resolves a matching hold (e.g. the FB short link)
     data['holds'] = [h for h in data.get('holds', [])
                      if h.get('code') != code]

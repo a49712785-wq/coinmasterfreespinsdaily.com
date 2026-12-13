@@ -16,9 +16,11 @@ Design contract (owner picks, Nov 30 2026):
   - Public copy NEVER says "tracker"/"corroborated".
 
 Expiry: a link is live while today <= drop_date + 3 days (Nov 29 links
-expire ~Dec 2). The build does NOT move checked_at — only the sweep
-updates it when it actually re-checks liveness, so a plain rebuild of
-unchanged data is byte-identical.
+expire ~Dec 2). Expired links render greyed under "Recently expired"
+for 5 more days (owner fix Dec 14), never counted in header totals.
+The build does NOT move checked_at — only the sweep updates it when it
+actually re-checks liveness. The sweep rebuilds on every run so expiry
+crossings and fresh check stamps publish the same sweep.
 """
 import json
 import re
@@ -32,6 +34,7 @@ LOG = ROOT / "data" / "status-log.json"
 OUT = ROOT / "index.html"
 PKT = timezone(timedelta(hours=5))
 EXPIRY_DAYS = 3
+RECENT_DAYS = 5  # "Recently expired" display window past expiry
 
 REPORT_DIV = ('<div style="text-align:right;margin:-6px 4px 12px;font-size:.75rem">'
               '<a href="/contact/" style="color:var(--mut)">Report broken link</a></div>')
@@ -73,11 +76,23 @@ def is_live(link, today):
     except ValueError:
         return False
 
+def is_recently_expired(link, today):
+    try:
+        exp = expiry_date(link.get("drop_date", ""))
+        return exp < today <= exp + timedelta(days=RECENT_DAYS)
+    except ValueError:
+        return False
+
 def card(l, today):
     drop = datetime.strptime(l["drop_date"], "%Y-%m-%d").date()
     checked = parse_dt(l.get("checked_at", ""))
     checked_s = fmt_time(checked) if checked else ""
     url = l["url"].replace("&", "&amp;")
+    # "Added today" badge (owner fix Dec 14): late finds (the EMAIL link
+    # routinely lands a day after its drop date) must be visible as new.
+    added = parse_dt(l.get("added_at", ""))
+    badge = ('    <span class="pill newb">\U0001f195 Added today</span>\n'
+             if added and added.date() == today else "")
     return (f'<a class="gift" href="{url}" rel="nofollow noopener" data-code="{l["code"]}">\n'
             f'  <div class="top">\n'
             f'    <span class="coin">\U0001f3a1</span>\n'
@@ -86,6 +101,7 @@ def card(l, today):
             f'    <span class="collect">Collect \u2192</span>\n'
             f'  </div>\n'
             f'  <div class="meta">\n'
+            f'{badge}'
             f'    <span class="pill date">\U0001f4c5 {fmt_med(drop)}</span>\n'
             f'    <span class="pill ok">\u2713 checked {checked_s}</span>\n'
             f'    <span class="pill">via {l.get("channel", "Official")}</span>\n'
@@ -93,6 +109,24 @@ def card(l, today):
             f'    <span class="pill exp2">\u23f3 expires ~{fmt_short(expiry_date(l["drop_date"]))}</span>\n'
             f'  </div>\n'
             f'</a>')
+
+def expired_card(l, today):
+    """Greyed card for the Recently expired section: no link, no Collect
+    button, never counted in any header total."""
+    drop = datetime.strptime(l["drop_date"], "%Y-%m-%d").date()
+    return (f'<div class="gift expired">\n'
+            f'  <div class="top">\n'
+            f'    <span class="coin">\U0001f3a1</span>\n'
+            f'    <div><div class="reward">Free Spins</div>\n'
+            f'    <div class="amt">{amt(l)} spins</div></div>\n'
+            f'    <span class="collect expired-tag">Expired</span>\n'
+            f'  </div>\n'
+            f'  <div class="meta">\n'
+            f'    <span class="pill date">\U0001f4c5 {fmt_med(drop)}</span>\n'
+            f'    <span class="pill">via {l.get("channel", "Official")}</span>\n'
+            f'    <span class="pill expired">expired ~{fmt_short(expiry_date(l["drop_date"]))}</span>\n'
+            f'  </div>\n'
+            f'</div>')
 
 
 def build():
@@ -122,17 +156,35 @@ def build():
     else:
         trail3_label = f"{fmt_short(trail3_days[0])} to {fmt_short(trail3_days[-1])}"
 
-    # ---- status log: upsert today (update in place to keep key order) ----
+    # ---- status log: recompute every retained bucket date from data ----
+    # (owner fix Dec 14) Each log line must be that date's links only:
+    # count, every amount, and their sum. The old upsert froze a date's
+    # line at first build and printed the BOARD total as the day's spins,
+    # so late EMAIL attaches never reached their drop-date line. Bucket
+    # dates recompute on every build while retained, then freeze correct.
     entries = {e["date"]: e for e in slog.get("entries", []) if e.get("date")}
-    today_entry = entries.get(today_str, {"date": today_str})
-    today_entry.update({
-        "new": len(today_links),
-        "live": n_live,
-        "spins": total,
-        "amounts": [amt(l) for l in today_links],
-        "last_drop": last_drop,
-    })
-    entries[today_str] = today_entry
+    bucket_dates = set()
+    for d in data.get("days", []):
+        ds = d.get("date")
+        if not ds:
+            continue
+        bucket_dates.add(ds)
+        links_d = d.get("links", [])
+        e = entries.get(ds, {"date": ds})
+        e.update({
+            "new": len(links_d),
+            "live": n_live,
+            "spins": sum(amt(l) for l in links_d),
+            "amounts": [amt(l) for l in links_d],
+            "last_drop": last_drop,
+        })
+        entries[ds] = e
+    if today_str not in bucket_dates:
+        # no drops yet today: keep a fresh no-drop line for today
+        e = entries.get(today_str, {"date": today_str})
+        e.update({"new": 0, "live": n_live, "spins": total,
+                  "amounts": [], "last_drop": last_drop})
+        entries[today_str] = e
     ordered = [entries[k] for k in sorted(entries, reverse=True)][:30]
     LOG.write_text(json.dumps({"entries": ordered}, indent=2) + "\n")
 
@@ -175,6 +227,17 @@ def build():
                 f"Still active \u2014 {fmt_short(datetime.strptime(dstr, '%Y-%m-%d').date())}"
             inner += f'<h3 class="subhead">{label}</h3>\n'
             inner += "\n".join(card(l, today) for l in groups[dstr]) + "\n"
+    # Recently expired (owner fix Dec 14): expired links leave the live
+    # board the sweep their expiry passes and sit greyed here for
+    # RECENT_DAYS, so nobody taps a dead Collect button.
+    expired = sorted((l for l in all_links if is_recently_expired(l, today)),
+                     key=lambda l: l.get("drop_date", ""), reverse=True)
+    if expired:
+        inner += '<h3 class="subhead">Recently expired</h3>\n'
+        inner += ('<p class="slim-note">These links ended in the last few days '
+                  'and no longer work. They stay here briefly so you can see '
+                  'what just finished.</p>\n')
+        inner += "\n".join(expired_card(l, today) for l in expired) + "\n"
     links_block = ('<div class="links">\n' + inner.rstrip("\n") + "\n" + REPORT_DIV)
 
     updated = parse_dt(data.get("updated", ""))
