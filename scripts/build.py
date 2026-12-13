@@ -306,8 +306,8 @@ def build():
         shown += 1
         ds = fmt_short(datetime.strptime(e["date"], "%Y-%m-%d").date())
         amts = ", ".join(str(a) for a in e.get("amounts", []))
-        tail = f" \u2014 {e.get('spins', 0)} spins ({amts})" if amts else \
-            f" \u2014 {e.get('spins', 0)} spins"
+        tail = f": {e.get('spins', 0)} spins ({amts})" if amts else \
+            f": {e.get('spins', 0)} spins"
         log_lines += (f'<div class="logline"><b>{ds}:</b> {e["new"]} new link'
                       f'{"s" if e["new"] != 1 else ""}{tail}</div>\n')
 
