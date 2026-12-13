@@ -1,0 +1,152 @@
+{
+ "amt": "{x} Spins",
+ "badge_new": "Neu",
+ "bigtotal": "FREE SPINS GERADE AKTIV",
+ "card_title": "Gratis-Spins",
+ "checked_word": "geprüft",
+ "claimed_clear": "Markierungen löschen",
+ "claimed_text": "✓ Eingesammelt",
+ "collect": "Einsammeln →",
+ "expired_tag": "Abgelaufen",
+ "expires": "läuft ab ~{date}",
+ "faq": [
+  {
+   "a": "Ja. Links funktionieren in der Regel etwa 3 Tage ab dem Tag, an dem sie ausgegeben wurden. Sammle sie am besten ein, sobald du sie siehst, und warte nicht bis zum dritten Tag.",
+   "q": "Laufen Coin Master Free-Spins-Links ab?"
+  },
+  {
+   "a": "An den meisten Tagen gibt es 6 offizielle Links mit zusammen etwa 700 bis 900 Spins. Die Zahl oben ist immer die echte Summe der Karten darunter.",
+   "q": "Wie viele Free Spins kann ich pro Tag bekommen?"
+  },
+  {
+   "a": "Nein. Coin Master hat keine Codes zum Eintippen, nur Links, die das Spiel direkt öffnen. Jede Seite, die „Codes“ für 100.000 Spins auflistet, zeigt keine echten Codes.",
+   "q": "Gibt es einen Coin Master Einlösecode für Freispiele?"
+  },
+  {
+   "a": "Meist aus einem von drei Gründen: Der Link ist abgelaufen (älter als etwa 3 Tage), du hast ihn schon eingelöst (einmal pro Konto und Link), oder du hast ihn auf einem Desktop-Browser geöffnet statt auf dem Handy, auf dem Coin Master installiert ist. Probiere die anderen Links von heute, jeder ist ein eigenes Geschenk.",
+   "q": "Warum hat ein Link bei mir nicht funktioniert?"
+  },
+  {
+   "a": "Nein. Jeder Link auf dieser Seite öffnet Moon Actives offizielle Belohnungsseite und fügt deinem Spiel Spins hinzu. Wir fragen nie nach deinem Passwort, deinem Facebook-Login oder deinen Kontodaten. Jede Seite, die das tut, ist Betrug.",
+   "q": "Muss ich mich einloggen oder registrieren, um einzusammeln?"
+  },
+  {
+   "a": "Nein. Dies ist eine unabhängige Fan-Seite. Coin Master ist ein Spiel von Moon Active, und wir sind weder mit Moon Active verbunden noch werden wir von Moon Active unterstützt.",
+   "q": "Ist diese Seite mit Moon Active verbunden?"
+  },
+  {
+   "a": "Aus Moon Actives offiziellen Beiträgen und Belohnungskanälen: Facebook, WhatsApp, Chat, Support und E-Mail. Jeder Link wird auf Moon Actives offiziellem Belohnungs-Host geprüft, bevor er hier erscheint, und jede Karte zeigt ihre Prüfzeit.",
+   "q": "Woher kommen die Links auf dieser Seite?"
+  },
+  {
+   "a": "Wir prüfen die offiziellen Kanäle mehrmals täglich, in der Drop-Zeit sogar alle 15 Minuten. Neue Links stehen hier kurz nach ihrer Veröffentlichung, und jede Karte zeigt die genaue Prüfzeit.",
+   "q": "Wie oft werden die Links aktualisiert?"
+  }
+ ],
+ "faq_heading": "Häufige Fragen",
+ "footer_disclaimer": "Unabhängige Fan-Seite, nicht mit Moon Active verbunden. Coin Master ist ein Spiel von Moon Active.",
+ "footer_guides_label": "Anleitungen (auf Englisch):",
+ "footer_links": [
+  [
+   "So bekommst du Free Spins",
+   "/how-to-get-free-spins/"
+  ],
+  [
+   "Belohnungen",
+   "/rewards/"
+  ],
+  [
+   "Dorfkosten",
+   "/village-costs/"
+  ],
+  [
+   "Haustiere",
+   "/pets/"
+  ],
+  [
+   "Methodik",
+   "/methodology/"
+  ],
+  [
+   "Über uns",
+   "/about/"
+  ],
+  [
+   "Kontakt",
+   "/contact/"
+  ],
+  [
+   "Datenschutz",
+   "/privacy/"
+  ]
+ ],
+ "group_expired": "Kürzlich abgelaufen",
+ "group_latest": "Neueste Links ({date})",
+ "group_still": "Noch aktiv vom {date}",
+ "group_today": "Heutige Links ({date})",
+ "guide_link_text": "So bekommst du Free Spins in Coin Master (auf Englisch)",
+ "h1": "Coin Master Free Spins heute",
+ "howcheck_heading": "So prüfen wir jeden Link",
+ "howcheck_steps": [
+  "Wir sammeln Links nur aus Moon Actives offiziellen Beiträgen und Belohnungskanälen.",
+  "Jeder Link muss auf Moon Actives offiziellem Belohnungs-Host funktionieren, bevor er hier erscheint.",
+  "Jede Karte zeigt, wann sie zuletzt geprüft wurde. Links, die nicht mehr funktionieren, wandern in den Bereich „Kürzlich abgelaufen“."
+ ],
+ "howto_body": "Tippe bei einem Link oben auf Einsammeln, auf dem Handy, auf dem Coin Master installiert ist. Das Spiel öffnet sich von selbst und zeigt deine Spins. Fertig, die Spins sind sofort auf deinem Konto. Kein Login, kein Code, keine Anmeldung.",
+ "howto_heading": "So sammelst du in 30 Sekunden ein",
+ "howto_warn": "⚠️ Wenn ein Link „bereits eingelöst“ anzeigt, hast du dieses Geschenk schon genommen. Probiere die anderen. Wenn sich ein Link im Desktop-Browser statt im Spiel öffnet, tippe ihn auf deinem Handy an.",
+ "intro2": "Öffne diese Seite auf dem Handy, auf dem Coin Master installiert ist, und tippe bei jedem Link auf Einsammeln.",
+ "intro3": "Links laufen nach etwa 3 Tagen ab, also hol dir zuerst die ältesten aktiven Links.",
+ "intro_empty": "Gerade sind keine Links aktiv. Schau nach dem nächsten offiziellen Drop wieder vorbei.",
+ "intro_latest": "Neueste Links vom {date}: {n} Links mit {s} Spins. {L} Links ({S} Spins) sind noch aktiv.",
+ "intro_today": "{date}: {n} neue Free-Spins-Links mit {s} Spins. {L} Links ({S} Spins) sind gerade aktiv.",
+ "lang": "de",
+ "live_badge": "{L} AKTIV",
+ "live_now_heading": "Jetzt aktiv: alle gültigen Spin-Links",
+ "locale": "de_DE",
+ "log_heading": "Tägliche Spin-Übersicht",
+ "log_line": "{date}: {n} neue Links: {s} Spins ({amounts})",
+ "log_line_one": "{date}: 1 neuer Link: {s} Spins ({amounts})",
+ "meta": "Alle offiziellen Coin Master Freispiele-Links von Facebook, WhatsApp, Chat, Support und E-Mail, vorher geprüft. Am Handy antippen, ohne Login.",
+ "months_short": [
+  "Jan.",
+  "Feb.",
+  "Mär.",
+  "Apr.",
+  "Mai",
+  "Jun.",
+  "Jul.",
+  "Aug.",
+  "Sep.",
+  "Okt.",
+  "Nov.",
+  "Dez."
+ ],
+ "s2500_closing_latest": "Zusammengezählt sind 2.500 ein normales Ziel, nur nie mit einem einzigen Tippen. Sammle die neuesten Links oben ein und lass Sets, Events und Regeneration den Rest erledigen. Ausführliche Übersicht: ",
+ "s2500_closing_today": "Zusammengezählt sind 2.500 ein normales Ziel, nur nie mit einem einzigen Tippen. Sammle die heutigen Links oben ein und lass Sets, Events und Regeneration den Rest erledigen. Ausführliche Übersicht: ",
+ "s2500_heading": "Kann man heute 2.500 Free Spins in Coin Master bekommen?",
+ "s2500_landing": " Der heutige Batch läuft noch ({n} Links bisher), und die Summe wächst mit jedem neu geprüften Link.",
+ "s2500_math_empty": "Gerade sind keine Links aktiv. Die Wege unten geben trotzdem Spins, und neue offizielle Links erscheinen täglich.",
+ "s2500_math_latest": "Neueste Links vom {date}: Mit allen aktiven Links auf dieser Seite bekommst du <b>{S} Spins aus {L} Links</b> ({breakdown}).",
+ "s2500_math_today": "Gerade jetzt bekommst du mit allen aktiven Links auf dieser Seite <b>{S} Spins aus {L} Links</b> ({breakdown}).",
+ "s2500_short": "Kurze Antwort: Ja, aber nicht mit einem einzigen Link. Kein offizieller Link gibt 2.500 Spins mit einem Tippen. Der größte offizielle Link, den wir geprüft haben, gibt 500 Spins, und die meisten täglichen Links geben 100 oder 150. Coin Master hat auch keine Codes zum Eintippen, einen „2.500-Spin-Code“ gibt es also nicht. Jede Seite, die 2.500 Spins mit einem Klick verspricht, bietet keinen echten Link an.",
+ "s2500_verdict_gap_big": "Es fehlen noch <b>{gap} Spins</b>. Die Wege unten schließen die Lücke, und wer täglich einsammelt, erreicht 2.500 in etwa {days} Tagen, weil Spins bis 10.000 gespeichert werden.",
+ "s2500_verdict_gap_small": "Es fehlen noch <b>{gap} Spins</b>. Ein weiterer Tages-Batch (etwa 700 bis 900 Spins) schließt die Lücke, und Spins werden bis 10.000 gespeichert, es geht also nichts verloren.",
+ "s2500_verdict_pass": "Das sind schon mehr als 2.500, die Links oben reichen also allein.",
+ "s2500_ways": [
+  "<b>Tägliche Geschenk-Links:</b> etwa 700 bis 900 Spins pro Tag über 6 offizielle Links. Sammle sie täglich ein; jeder Link gilt etwa 3 Tage.",
+  "<b>Kartensets:</b> Ein abgeschlossenes Set gibt 500 bis über 10.000 Spins. Dörfer bauen schaltet neue Sets frei, Dorf-Fortschritt ist also der Weg zu den größeren Set-Belohnungen.",
+  "<b>Events und Turniere:</b> Meilensteine geben echte Spins, und Event-Meilensteine können allein 2.500 Spins auflisten (Wild Carnival hatte solche).",
+  "<b>Regeneration:</b> Deine Spin-Leiste füllt sich mit der Zeit bis zu einer Speichergrenze von 50 Spins. Wer Spins über den Tag verteilt ausgibt, hält die Regeneration am Laufen, statt sie voll stehen zu lassen.",
+  "<b>Freunde:</b> Geschenke von Freunden und Einladungs-Belohnungen geben zusätzliche Spins zu den Links."
+ ],
+ "s2500_ways_intro": "Alle ehrlichen Wege zu mehr Spins:",
+ "src": "Quelle: offizieller Geschenk-Link",
+ "title_template": "Coin Master Free Spins heute ({date}): Gratis-Spins-Links",
+ "trust_checked": "{L} Links geprüft",
+ "trust_live": "{L} aktiv",
+ "trust_tail": "Offizielle Moon-Active-Links. Kein Login, keine Anmeldung, keine Codes zum Eintippen.",
+ "trust_updated": "Aktualisiert",
+ "trust_verify_link": "So prüfen wir →",
+ "via": "via {channel}"
+}
