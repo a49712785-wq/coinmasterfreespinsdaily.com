@@ -227,7 +227,7 @@ def render_de(live, expired, batch, today, now, updated_dt, ordered,
 <h2>\U0001f7e2 {S["live_now_heading"]} <span class="live">{S["live_badge"].format(L=n_live)}</span></h2>
 </div>
 {groups_html}
-<p class="trustbar">\u2713 {S["trust_updated"]} <b><time datetime="{iso_z(updated_dt)}" data-rel="updated">{_fmt_date(updated_dt.date(), long=True)}, {_fmt_time(updated_dt)}</time></b> &nbsp;\u00b7&nbsp; {S["trust_checked"].format(L=n_live)} &nbsp;\u00b7&nbsp; {S["trust_live"].format(L=n_live)}<br><a href="/methodology/">{S["trust_verify_link"]}</a> {S["trust_tail"]}</p>
+<div class="trust-after"><p class="trustbar">\u2713 {S["trust_updated"]} <b><time datetime="{iso_z(updated_dt)}" data-rel="updated">{_fmt_date(updated_dt.date(), long=True)}, {_fmt_time(updated_dt)}</time></b> &nbsp;\u00b7&nbsp; {S["trust_checked"].format(L=n_live)} &nbsp;\u00b7&nbsp; {S["trust_live"].format(L=n_live)}<br><a href="/methodology/">{S["trust_verify_link"]}</a> {S["trust_tail"]}</p></div>
 {s2500}
 <div class="claim">
 <h3>{S["howto_heading"]}</h3>
