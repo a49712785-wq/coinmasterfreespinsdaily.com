@@ -53,7 +53,7 @@ def _card_de(l, today, now, amt, parse_dt, iso_z, expiry_date):
             f'{badge}'
             f'    <span class="pill date">\U0001f4c5 <time datetime="{l["drop_date"]}">{_fmt_date(drop, long=True)}</time></span>\n'
             f'    {checked_pill}\n'
-            f'    <span class="pill">{STRINGS["via"].format(channel=l.get("channel", "Official"))}</span>\n'
+            f'    <span class="pill">{STRINGS["via"].format(channel=STRINGS["channels"].get(l.get("channel", "Official"), l.get("channel", "Official")))}</span>\n'
             f'    <span class="pill">{STRINGS["src"]}</span>\n'
             f'    <span class="pill exp2">\u23f3 {STRINGS["expires"].format(date=exp_tag)}</span>\n'
             f'  </div>\n'
@@ -72,7 +72,7 @@ def _expired_card_de(l, amt, expiry_date):
             f'  </div>\n'
             f'  <div class="meta">\n'
             f'    <span class="pill date">\U0001f4c5 <time datetime="{l["drop_date"]}">{_fmt_date(drop, long=True)}</time></span>\n'
-            f'    <span class="pill">{STRINGS["via"].format(channel=l.get("channel", "Official"))}</span>\n'
+            f'    <span class="pill">{STRINGS["via"].format(channel=STRINGS["channels"].get(l.get("channel", "Official"), l.get("channel", "Official")))}</span>\n'
             f'    <span class="pill expired">{STRINGS["expired_tag"]} ~<time datetime="{exp.isoformat()}">{_fmt_date(exp)}</time></span>\n'
             f'  </div>\n'
             f'</div>')
@@ -90,7 +90,9 @@ def render_de(live, expired, batch, today, now, updated_dt, ordered,
     batch_is_today = batch == today
 
     # Reuse the English page's CSS so both pages share one design.
-    style = re.search(r"<style>(.*?)</style>", en_html, re.S).group(1)
+    # Join ALL style blocks: the head block plus later overrides (the
+    # trustbar override and claimed-marks styles live outside it).
+    style = "\n".join(re.findall(r"<style>(.*?)</style>", en_html, re.S))
     style += ("\n.langswitch{text-align:right;font-size:.85rem;margin:0 4px 8px}"
               ".langswitch a{color:var(--mut)}")
     # Reuse GA + AdSense snippets from the English head verbatim.

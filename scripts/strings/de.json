@@ -148,5 +148,13 @@
  "trust_tail": "Offizielle Moon-Active-Links. Kein Login, keine Anmeldung, keine Codes zum Eintippen.",
  "trust_updated": "Aktualisiert",
  "trust_verify_link": "So prüfen wir →",
- "via": "via {channel}"
+ "via": "via {channel}",
+ "channels": {
+  "WhatsApp": "WhatsApp",
+  "Chat": "Chat",
+  "Facebook": "Facebook",
+  "Support": "Support",
+  "Email": "E-Mail",
+  "Official": "Offiziell"
+ }
 }
