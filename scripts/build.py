@@ -272,7 +272,7 @@ def build():
                          if batch == today else
                          f"\U0001f195 Latest drops ({fmt_short(d)})")
             else:
-                label = f"Still active \u2014 {fmt_short(d)}"
+                label = f"Still active from {fmt_short(d)}"
             inner += f'<h3 class="subhead">{label}</h3>\n'
             inner += "\n".join(card(l, today, now) for l in groups[dstr]) + "\n"
     # Recently expired (owner fix Dec 14): expired links leave the live
