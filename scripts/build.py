@@ -191,13 +191,8 @@ def build():
     # trailing 3 days before the batch date (the "Dec 8 to 10" figure):
     # links that dropped on those days are all still live, so sum over
     # live links.
-    trail3_days = [batch - timedelta(days=i) for i in (3, 2, 1)]
-    trail3_strs = {d.strftime("%Y-%m-%d") for d in trail3_days}
-    trail3_spins = sum(amt(l) for l in live if l.get("drop_date") in trail3_strs)
-    if trail3_days[0].month == trail3_days[-1].month:
-        trail3_label = f"{fmt_short(trail3_days[0])} to {trail3_days[-1].day}"
-    else:
-        trail3_label = f"{fmt_short(trail3_days[0])} to {fmt_short(trail3_days[-1])}"
+    # (trail3 subtotal removed Dec 14, 2026: the 2,500 section now shows
+    # the full live breakdown including the newest batch.)
 
     # ---- status log: recompute every retained bucket date from data ----
     # (owner fix Dec 14) Each log line must be that date's links only:
@@ -316,26 +311,77 @@ def build():
         log_lines += (f'<div class="logline"><b>{ds}:</b> {e["new"]} new link'
                       f'{"s" if e["new"] != 1 else ""}{tail}</div>\n')
 
-    # ---- 2,500-spins section (dynamic totals, re-rendered every build) ----
-    # Copy is the approved Dec 11 draft. Totals come from data/links.json,
-    # never hardcoded; no em dash anywhere in this block.
+    # ---- 2,500-spins section (dynamic, re-rendered every build) ----
+    # Combined version (owner, Dec 14 2026): dynamic live math + compact
+    # ways guide, built for AI Overview citation. The heading, the
+    # short-answer opener and the verified facts (biggest link 500, no
+    # typed codes) stay stable; the numbers, verdict and batch wording
+    # follow live data. No em dash anywhere in this block.
+    breakdown = " \u00b7 ".join(
+        f"{fmt_short(d)}: {sum(amt(l) for l in live if l.get('drop_date') == d.strftime('%Y-%m-%d')):,}"
+        for d in sorted({datetime.strptime(l["drop_date"], "%Y-%m-%d").date()
+                         for l in live}, reverse=True))
+    def code_prefix(code: str) -> str:
+        m = re.match(r"pe_([A-Z]+)", code or "")
+        return m.group(1) if m else ""
+
+    batch_prefixes = {code_prefix(l["code"]) for l in batch_links}
+    batch_partial = batch == today and bool(
+        {"WATS", "CHATB", "FCB", "HELP", "EMAIL"} - batch_prefixes)
+    if n_live == 0:
+        math_line = ("No links are live right now. The ways below still add "
+                     "spins, and new official links land daily.")
+    elif batch == today:
+        math_line = (f"Right now, claiming every live link on this page gives "
+                     f"you <b>{total:,} spins from {n_live} links</b> ({breakdown}).")
+    else:
+        math_line = (f"Latest drops {fmt_short(batch)}: claiming every live "
+                     f"link on this page gives you <b>{total:,} spins from "
+                     f"{n_live} links</b> ({breakdown}).")
+    if n_live and total >= 2500:
+        verdict = ("That already passes 2,500, so the links above alone get "
+                   "you there.")
+    elif n_live:
+        gap = 2500 - total
+        if gap <= 900:
+            verdict = (f"That leaves <b>{gap:,} spins</b> to find. One more "
+                       f"daily batch (about 700 to 900 spins) closes the gap, "
+                       f"and spins store up to 10,000 so nothing is wasted.")
+        else:
+            days_needed = -(-gap // 800)
+            verdict = (f"That leaves <b>{gap:,} spins</b> to find. The ways "
+                       f"below close the gap, and claiming links daily "
+                       f"passes 2,500 in about {days_needed} days because "
+                       f"spins store up to 10,000.")
+    else:
+        verdict = ""
+    landing = (f" Today's batch is still landing ({bn} link"
+               f"{'s' if bn != 1 else ''} so far), and this total grows as "
+               f"each new link is checked." if batch_partial else "")
+    claim_word = "today's links" if batch == today else "the latest links"
     spins2500 = (
         '<div class="note" id="spins-2500">\n'
         '<h3>Can you get 2,500 free spins in Coin Master today?</h3>\n'
-        '<p>Short answer: not from one link. No official link gives 2,500 spins in a single tap. '
+        '<p>Short answer: yes, but not from one link. No official link gives 2,500 spins in a single tap. '
         'The biggest official link we have verified is 500 spins, and most daily links give 100 or 150. '
         'Coin Master has no typed redeem codes either, so a "2,500-spin code" does not exist. '
         'Any page promising 2,500 spins in one click is not offering a real link.</p>\n'
-        '<p>You can still reach 2,500 spins honestly, by adding things up:</p>\n'
-        '<ol class="steps">\n'
-        f"<li><b>Claim today's links.</b> They add up fast. Today's board totals <b>{total:,}</b> spins "
-        f"across <b>{n_live}</b> links, and {trail3_label} alone totalled <b>{trail3_spins:,}</b>.</li>\n"
-        '<li><b>Play for in-game rewards.</b> Completing a card set pays 500 to 10,000+ spins, and '
-        'tournament milestones pay real spins too. A Wild Carnival milestone lists 2,500 spins on its own.</li>\n'
-        '<li><b>Add regen, friend invites, and events on top.</b> Spins stack, and the game holds up to '
-        '10,000 at a time.</li>\n'
-        '</ol>\n'
-        "<p>So 2,500 spins in a day is real, just not from one link. Claim today's links above, then let the game itself do the rest.</p>\n"
+        f'<p>{math_line} {verdict}{landing}</p>\n'
+        '<p>Every honest way to add spins:</p>\n'
+        '<ul class="steps">\n'
+        '<li><b>Daily gift links:</b> about 700 to 900 spins a day across 6 official links. '
+        'Claim them daily; each link lasts about 3 days.</li>\n'
+        '<li><b>Card sets:</b> completing a set pays 500 to 10,000+ spins. Building villages unlocks '
+        'new sets, so village progress is how you reach the bigger set rewards.</li>\n'
+        '<li><b>Events and tournaments:</b> milestones pay real spins, and event milestones can list '
+        '2,500 spins on their own (Wild Carnival has).</li>\n'
+        '<li><b>Regen:</b> your spin bar refills over time up to a 50-spin stored cap, so spending '
+        'spins through the day keeps regen working instead of sitting full.</li>\n'
+        '<li><b>Friends:</b> gifts from friends and invite rewards add spins on top of the links.</li>\n'
+        '</ul>\n'
+        f"<p>Add them together and 2,500 is a normal target, just never a single tap. Claim {claim_word} above, "
+        'then let sets, events and regen do the rest. Full breakdown: '
+        '<a href="/how-to-get-free-spins/">How to get free spins in Coin Master</a>.</p>\n'
         '</div>'
     )
 
