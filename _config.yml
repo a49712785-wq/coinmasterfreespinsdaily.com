@@ -1,0 +1,5 @@
+# Keep production assets out of the published site: brand/ holds reel
+# videos and channel artwork (delivered via chat, never linked from
+# pages). Excluding it halves the Pages artifact and speeds deploys.
+exclude:
+  - brand
