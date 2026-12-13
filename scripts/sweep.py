@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """sweep.py — Coin Master tracker sweep (repo scripts/sweep.py).
 
-Fetches the four tracker pages via curl, extracts campaign codes/amounts/
+Fetches the tracker pages via curl, extracts campaign codes/amounts/
 dates, applies the owner's corroborated-publishing rule, liveness-checks
-candidates on Moon Active's official host, and — only when something
-actually changed — rebuilds the site, commits and pushes.
+candidates on Moon Active's official host, then rebuilds the site and
+pushes whenever files changed (owner fix Dec 14 2026: rebuild on EVERY
+run so expiry crossings and fresh check stamps publish the same sweep).
+
+Time model (owner, Dec 14 2026): ALL day logic is UTC — "today" is the
+UTC date, drop dates come from the link-code suffix (the UTC campaign
+date), and every stamp written is ISO Z. The collection log line keeps
+a PKT reading in parentheses for the owner; the page never shows PKT.
 
 Usage:
   python3 scripts/sweep.py --dry-run    # read-only: fetch, parse, compare, report
@@ -36,14 +42,15 @@ Public copy NEVER says "tracker"/"corroborated" — published links are
 tagged "official gift link" only. No typed redeem codes exist for Coin
 Master; mycoinmaster's "100K spins" strings are ignored, never published.
 
-Expiry: a link is live while today <= drop_date + 3 days (Nov 29 links
-expire ~Dec 2). Pruning removes past-window links from the data.
-
-On a no-change run this script does NOT rebuild or push — it only writes
-one line to the goal workspace's collection.log.
+Expiry: a link is live while UTC today <= drop_date + 3 days. Expired
+links stay in data 5 more days for the site's "Recently expired"
+section, then prune. Every run also watches the owner's Gmail for
+Moon Active gift emails and logs channel completeness
+(missing_today / missing_yesterday).
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -57,7 +64,35 @@ DATA = ROOT / 'data' / 'links.json'
 LOGF = ROOT / 'data' / 'status-log.json'
 COLLOG = GOAL / 'hidden_files' / 'collection.log'
 SNAP = GOAL / 'hidden_files' / 'snapshots'
-PKT = timezone(timedelta(hours=5))
+UTC = timezone.utc
+PKT = timezone(timedelta(hours=5))  # only for the owner's log-line reading
+
+
+def now_utc():
+    """Sweep clock (UTC). CM_NOW_UTC overrides it for local tests only."""
+    override = os.environ.get('CM_NOW_UTC')
+    if override:
+        return datetime.fromisoformat(override.replace('Z', '+00:00')).astimezone(UTC)
+    return datetime.now(UTC)
+
+
+def iso_z(dt):
+    return dt.astimezone(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def suffix_date(code):
+    """Drop date from the campaign-code suffix (the UTC campaign date)."""
+    m = re.search(r'_(\d{8})$', code or '')
+    return datetime.strptime(m.group(1), '%Y%m%d').date() if m else None
+
+
+def parse_instant(s):
+    """Parse an ISO instant; naive values are read as UTC."""
+    try:
+        dt = datetime.fromisoformat(str(s).replace('Z', '+00:00'))
+        return (dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt).astimezone(UTC)
+    except (ValueError, TypeError):
+        return None
 EXPIRY_DAYS = 3
 RECENT_DAYS = 5  # expired links stay in data this long past expiry so the
 # site can show them greyed under "Recently expired" (owner fix Dec 14)
@@ -222,7 +257,7 @@ def load_data():
 
 
 def save_data(data, now):
-    data['updated'] = now.strftime('%Y-%m-%dT%H:%M')
+    data['updated'] = iso_z(now)
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 
@@ -235,8 +270,8 @@ def expiry_date(drop_date):
 
 
 def run_sweep(dry_run):
-    now = datetime.now(PKT)
-    today = now.date()
+    now = now_utc()
+    today = now.date()  # UTC date drives all day logic
     today_str = today.strftime('%Y-%m-%d')
     report = {'mode': 'dry-run' if dry_run else 'run', 'fetched': {}, 'errors': []}
 
@@ -258,7 +293,7 @@ def run_sweep(dry_run):
         cutoff = now - timedelta(days=7)
         for f in SNAP.glob('*.html'):
             try:
-                if datetime.fromtimestamp(f.stat().st_mtime, tz=PKT) < cutoff:
+                if datetime.fromtimestamp(f.stat().st_mtime, tz=UTC) < cutoff:
                     f.unlink()
             except OSError:
                 pass
@@ -326,9 +361,9 @@ def run_sweep(dry_run):
             continue
         entry = {'code': code, 'amount': amount,
                  'channel': PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
-                 'drop_date': str(drop), 'posted_at': str(drop) + 'T12:00',
-                 'added_at': now.strftime('%Y-%m-%dT%H:%M'),
-                 'checked_at': now.strftime('%Y-%m-%dT%H:%M'), 'last_status': 'ok',
+                 'drop_date': str(drop), 'posted_at': iso_z(parse_instant(item.get('added')) or datetime(drop.year, drop.month, drop.day, 12, tzinfo=UTC)),
+                 'added_at': iso_z(now),
+                 'checked_at': iso_z(now), 'last_status': 'ok',
                  'source': 'official gift link', 'url': url, 'source_url': url,
                  'sources': sources, 'cmd_gift_id': None, 'cmd_time': None}
         new_links.append(entry)
@@ -356,9 +391,9 @@ def run_sweep(dry_run):
                                   (['mycoinmaster'] if mcm_hit else [])
                         held_promoted.append({'code': code, 'amount': lev_hit['amount'],
                                               'drop_date': str(lev_hit['drop_date']),
-                                              'posted_at': str(lev_hit['drop_date']) + 'T12:00',
-                                              'added_at': now.strftime('%Y-%m-%dT%H:%M'),
-                                              'checked_at': now.strftime('%Y-%m-%dT%H:%M'),
+                                              'posted_at': iso_z(parse_instant(lev_hit.get('added')) or datetime(lev_hit['drop_date'].year, lev_hit['drop_date'].month, lev_hit['drop_date'].day, 12, tzinfo=UTC)),
+                                              'added_at': iso_z(now),
+                                              'checked_at': iso_z(now),
                                               'last_status': 'ok', 'source': 'official gift link',
                                               'url': url, 'source_url': url, 'sources': sources,
                                               'channel': PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
@@ -399,11 +434,13 @@ def run_sweep(dry_run):
                 link['cmd_time'] = gift['posted_at']
                 cmd_attached.append(code)
             continue
-        # CMD-only candidate
-        if gift['date'] + timedelta(days=EXPIRY_DAYS) <= today:
+        # CMD-only candidate — drop date from the code suffix (UTC
+        # campaign date), not CMD's page timestamp (owner, Dec 14 2026)
+        drop = suffix_date(code) or gift['date']
+        if drop + timedelta(days=EXPIRY_DAYS) <= today:
             if code not in held_codes:
                 held_new.append({'code': code, 'amount': gift['amount'],
-                                 'drop_date': str(gift['date']),
+                                 'drop_date': str(drop),
                                  'reason': 'CMD-only, expires today — held',
                                  'source': 'coinmaster-daily'})
             continue
@@ -413,14 +450,14 @@ def run_sweep(dry_run):
            (mcm_hit and mcm_hit['amount'] != gift['amount']):
             if code not in held_codes:
                 held_new.append({'code': code, 'amount': gift['amount'],
-                                 'drop_date': str(gift['date']),
+                                 'drop_date': str(drop),
                                  'reason': 'amount conflict with Levvvel/mycoinmaster — held',
                                  'source': 'coinmaster-daily'})
             continue
         if not res_ok:
             if code not in held_codes:
                 held_new.append({'code': code, 'amount': gift['amount'],
-                                 'drop_date': str(gift['date']),
+                                 'drop_date': str(drop),
                                  'reason': 'CMD gift does not resolve to the official host — held',
                                  'source': 'coinmaster-daily'})
             continue
@@ -429,15 +466,16 @@ def run_sweep(dry_run):
         if not ok:
             if code not in held_codes:
                 held_new.append({'code': code, 'amount': gift['amount'],
-                                 'drop_date': str(gift['date']),
+                                 'drop_date': str(drop),
                                  'reason': f'dead on official host ({status})',
                                  'source': 'coinmaster-daily'})
             continue
         entry = {'code': code, 'amount': gift['amount'],
                  'channel': PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
-                 'drop_date': str(gift['date']), 'posted_at': gift['posted_at'],
-                 'added_at': now.strftime('%Y-%m-%dT%H:%M'),
-                 'checked_at': now.strftime('%Y-%m-%dT%H:%M'), 'last_status': 'ok',
+                 'drop_date': str(drop),
+                 'posted_at': iso_z(parse_instant(gift['posted_at']) or datetime(drop.year, drop.month, drop.day, 12, tzinfo=UTC)),
+                 'added_at': iso_z(now),
+                 'checked_at': iso_z(now), 'last_status': 'ok',
                  'source': 'official gift link', 'url': url, 'source_url': url,
                  'sources': ['coinmaster-daily'],
                  'cmd_gift_id': gid, 'cmd_time': gift['posted_at']}
@@ -486,7 +524,7 @@ def run_sweep(dry_run):
     dead = []
     for l in live_now:
         ok, status = liveness(l['url'])
-        l['checked_at'] = now.strftime('%Y-%m-%dT%H:%M')
+        l['checked_at'] = iso_z(now)
         l['last_status'] = 'ok' if ok else f'dead ({status})'
         if not ok:
             dead.append(l.get('code'))
@@ -541,7 +579,7 @@ def run_sweep(dry_run):
                 if h['code'] not in {x.get('code') for x in data['holds']}
                 and h['code'] not in published]
     if new_held:
-        data['holds'].extend([{**h, 'first_seen': now.strftime('%Y-%m-%dT%H:%M'),
+        data['holds'].extend([{**h, 'first_seen': iso_z(now),
                                'source': h.get('source', 'levvvel')} for h in new_held])
     save_data(data, now)
 
@@ -580,7 +618,7 @@ def run_sweep(dry_run):
                 push_result = 'ok' if p.returncode == 0 else 'FAILED: ' + p.stderr.strip()[:200]
     report['push'] = push_result
 
-    line = (f"{now.strftime('%Y-%m-%d %H:%M')} PKT sweep: "
+    line = (f"{now.strftime('%Y-%m-%d %H:%M')}Z ({now.astimezone(PKT).strftime('%H:%M')} PKT) sweep: "
             f"levvvel={len(lev)} cmd={len(cmd)} mcm={len(mcm)} xpd={len(xpd)} | "
             f"new={len(new_links) + len(held_promoted) + len(cmd_new) + len(email_new)} "
             f"({sum(e['amount'] for e in new_links + held_promoted + cmd_new + email_new)} spins) | "
@@ -655,9 +693,9 @@ def gmail_gift_finds(now, today, earliest_new, seen_codes):
                 continue
             finds.append({'code': code, 'amount': amount,
                           'channel': PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
-                          'drop_date': str(drop), 'posted_at': str(drop) + 'T12:00',
-                          'added_at': now.strftime('%Y-%m-%dT%H:%M'),
-                          'checked_at': now.strftime('%Y-%m-%dT%H:%M'), 'last_status': 'ok',
+                          'drop_date': str(drop), 'posted_at': iso_z(parse_instant(item.get('added')) or datetime(drop.year, drop.month, drop.day, 12, tzinfo=UTC)),
+                          'added_at': iso_z(now),
+                          'checked_at': iso_z(now), 'last_status': 'ok',
                           'source': 'official gift link', 'url': url, 'source_url': url,
                           'sources': ['official-email'], 'cmd_gift_id': None, 'cmd_time': None})
             seen_codes.add(code)
@@ -672,7 +710,7 @@ def cmd_add(a):
     Never invent a code: it must come verbatim from the official post's
     resolved reward URL."""
     data = load_data()
-    now = datetime.now(PKT)
+    now = now_utc()
     code = a.code.strip()
     if not re.fullmatch(r'pe_[A-Za-z0-9_]+_\d{8}', code):
         print(f"bad --code '{code}' (expect pe_<CAMPAIGN>_YYYYMMDD). Skipped.")
@@ -687,20 +725,19 @@ def cmd_add(a):
     if not ok:
         print("REFUSED — link does not resolve on rewards.coinmaster.com. Not published.")
         return 2
-    try:
-        posted = datetime.fromisoformat(a.posted_at)
-    except ValueError:
-        print("bad --posted-at (use ISO like 2026-11-30T12:00).")
+    posted = parse_instant(a.posted_at)
+    if posted is None:
+        print("bad --posted-at (use ISO like 2026-11-30T12:00Z).")
         return 3
-    if posted.tzinfo is None:
-        posted = posted.replace(tzinfo=PKT)
-    drop = posted.strftime('%Y-%m-%d')
+    # Drop date = code suffix (UTC campaign date); --posted-at is the
+    # post instant, kept as posted_at only.
+    drop = suffix_date(code).strftime('%Y-%m-%d')
     entry = {
         'code': code, 'amount': int(a.amount),
         'channel': a.channel or PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
-        'drop_date': drop, 'posted_at': posted.astimezone(PKT).strftime('%Y-%m-%dT%H:%M'),
-        'added_at': now.strftime('%Y-%m-%dT%H:%M'),
-        'checked_at': now.strftime('%Y-%m-%dT%H:%M'), 'last_status': 'ok',
+        'drop_date': drop, 'posted_at': iso_z(posted),
+        'added_at': iso_z(now),
+        'checked_at': iso_z(now), 'last_status': 'ok',
         'source': 'official gift link', 'url': url, 'source_url': a.source_url or url,
         'sources': ['official-' + (a.source or 'post')], 'cmd_gift_id': None, 'cmd_time': None,
     }
@@ -729,7 +766,7 @@ def main():
     p.add_argument('--channel', default='', help='e.g. Facebook (default: from code prefix)')
     p.add_argument('--source', default='post', help='e.g. facebook')
     p.add_argument('--source-url', default='', help='the official post URL')
-    p.add_argument('--posted-at', required=True, help='ISO, e.g. 2026-11-30T12:00')
+    p.add_argument('--posted-at', required=True, help='ISO instant, e.g. 2026-11-30T12:00Z (naive = UTC)')
     p.set_defaults(fn=cmd_add)
     a = ap.parse_args()
     if getattr(a, 'fn', None):
@@ -737,7 +774,7 @@ def main():
     dry = not a.run
     rep = run_sweep(dry)
     print(f"== Coin Master sweep ({rep['mode']}) — "
-          f"{datetime.now(PKT).strftime('%Y-%m-%d %H:%M')} PKT ==")
+          f"{now_utc().strftime('%Y-%m-%d %H:%M')}Z ==")
     print(f"fetched: {rep['fetched']}")
     print(f"parsed: {rep['parsed']}")
     if rep['errors']:

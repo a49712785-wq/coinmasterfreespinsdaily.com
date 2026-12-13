@@ -10,19 +10,30 @@ Run:  python3 scripts/build.py        (from the repo root)
 Design contract (owner picks, Nov 30 2026):
   - COMPACT HERO: short H1 + gold date pill + total on ONE line;
     trustbar + method lines live BELOW the link cards.
-  - "Today's drops" empty = one slim lavender line, never a big box.
+  - Headline date follows the NEWEST DROP BATCH (owner, Dec 14 2026):
+    title/hero/top group show the batch date; the top group reads
+    "Today's drops (Dec 14)" only when the batch is today's UTC date,
+    otherwise "Latest drops (Dec 13)". Never an empty today block.
   - Cards: gold coin disc + gold Collect pill, amount + date + checked
     time + channel + "src: official gift link" + expiry pill.
   - Public copy NEVER says "tracker"/"corroborated".
 
-Expiry: a link is live while today <= drop_date + 3 days (Nov 29 links
-expire ~Dec 2). Expired links render greyed under "Recently expired"
-for 5 more days (owner fix Dec 14), never counted in header totals.
-The build does NOT move checked_at — only the sweep updates it when it
-actually re-checks liveness. The sweep rebuilds on every run so expiry
-crossings and fresh check stamps publish the same sweep.
+Time model (owner, Dec 14 2026 — audience is UK/India/US, not PKT):
+ALL day logic is UTC. Drop dates are the UTC dates in the link codes.
+Times render as <time datetime="...Z"> with UTC fallback text; a small
+script rewrites them to the visitor's local/relative form. The word
+"PKT" never appears on the page. Legacy naive stamps in data are PKT
+wall-clock and are converted on read; new stamps are ISO Z.
+
+Expiry: a link is live while UTC today <= drop_date + 3 days. Expired
+links render greyed under "Recently expired" for 5 more days (owner
+fix Dec 14), never counted in header totals. The build does NOT move
+checked_at — only the sweep updates it when it actually re-checks
+liveness. The sweep rebuilds on every run so expiry crossings and
+fresh check stamps publish the same sweep.
 """
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -32,7 +43,17 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "links.json"
 LOG = ROOT / "data" / "status-log.json"
 OUT = ROOT / "index.html"
-PKT = timezone(timedelta(hours=5))
+SITEMAP = ROOT / "sitemap.xml"
+UTC = timezone.utc
+PKT_LEGACY = timezone(timedelta(hours=5))  # pre-Dec-14 naive stamps
+
+
+def now_utc():
+    """Build clock (UTC). CM_NOW_UTC overrides it for local tests only."""
+    override = os.environ.get("CM_NOW_UTC")
+    if override:
+        return datetime.fromisoformat(override.replace("Z", "+00:00")).astimezone(UTC)
+    return datetime.now(UTC)
 EXPIRY_DAYS = 3
 RECENT_DAYS = 5  # "Recently expired" display window past expiry
 
@@ -50,7 +71,10 @@ def fmt_short(d):
     return d.strftime("%b %-d")             # Nov 29
 
 def fmt_time(dt):
-    return dt.strftime("%I:%M %p PKT")      # 01:53 AM PKT
+    return dt.astimezone(UTC).strftime("%I:%M %p UTC")   # 08:19 PM UTC
+
+def iso_z(dt):
+    return dt.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 def amt(l):
     """Amount as int — data stores ints, but coerce legacy '100 spins' strings."""
@@ -61,9 +85,13 @@ def amt(l):
     return int(m.group()) if m else 0
 
 def parse_dt(s):
+    """Parse a stored stamp to an aware UTC datetime. Naive stamps are
+    legacy PKT wall-clock (pre-Dec-14) and convert by -5h."""
     try:
-        dt = datetime.fromisoformat(s)
-        return dt.replace(tzinfo=PKT) if dt.tzinfo is None else dt
+        dt = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=PKT_LEGACY)
+        return dt.astimezone(UTC)
     except (ValueError, TypeError):
         return None
 
@@ -83,16 +111,21 @@ def is_recently_expired(link, today):
     except ValueError:
         return False
 
-def card(l, today):
+def card(l, today, now):
     drop = datetime.strptime(l["drop_date"], "%Y-%m-%d").date()
+    exp = expiry_date(l["drop_date"])
     checked = parse_dt(l.get("checked_at", ""))
-    checked_s = fmt_time(checked) if checked else ""
+    checked_pill = (f'<span class="pill ok">\u2713 <time datetime="{iso_z(checked)}" '
+                    f'data-rel="checked">checked {fmt_time(checked)}</time></span>'
+                    if checked else "")
     url = l["url"].replace("&", "&amp;")
-    # "Added today" badge (owner fix Dec 14): late finds (the EMAIL link
-    # routinely lands a day after its drop date) must be visible as new.
+    # "Added" badge (owner, Dec 14): rolling 24 hours, not calendar-today
+    # — a link added 23:00 UTC is still "today" for a US visitor. Late
+    # finds (the EMAIL link lands a day after its drop date) stay visible.
     added = parse_dt(l.get("added_at", ""))
-    badge = ('    <span class="pill newb">\U0001f195 Added today</span>\n'
-             if added and added.date() == today else "")
+    badge = (f'    <span class="pill newb">\U0001f195 Added <time datetime="{iso_z(added)}" '
+             f'data-rel="added">{fmt_time(added)}</time></span>\n'
+             if added and timedelta(0) <= now - added <= timedelta(hours=24) else "")
     return (f'<a class="gift" href="{url}" rel="nofollow noopener" data-code="{l["code"]}">\n'
             f'  <div class="top">\n'
             f'    <span class="coin">\U0001f3a1</span>\n'
@@ -102,11 +135,11 @@ def card(l, today):
             f'  </div>\n'
             f'  <div class="meta">\n'
             f'{badge}'
-            f'    <span class="pill date">\U0001f4c5 {fmt_med(drop)}</span>\n'
-            f'    <span class="pill ok">\u2713 checked {checked_s}</span>\n'
+            f'    <span class="pill date">\U0001f4c5 <time datetime="{l["drop_date"]}">{fmt_med(drop)}</time></span>\n'
+            f'    {checked_pill}\n'
             f'    <span class="pill">via {l.get("channel", "Official")}</span>\n'
             f'    <span class="pill">src: official gift link</span>\n'
-            f'    <span class="pill exp2">\u23f3 expires ~{fmt_short(expiry_date(l["drop_date"]))}</span>\n'
+            f'    <span class="pill exp2">\u23f3 expires ~<time datetime="{exp.isoformat()}">{fmt_short(exp)}</time></span>\n'
             f'  </div>\n'
             f'</a>')
 
@@ -114,6 +147,7 @@ def expired_card(l, today):
     """Greyed card for the Recently expired section: no link, no Collect
     button, never counted in any header total."""
     drop = datetime.strptime(l["drop_date"], "%Y-%m-%d").date()
+    exp = expiry_date(l["drop_date"])
     return (f'<div class="gift expired">\n'
             f'  <div class="top">\n'
             f'    <span class="coin">\U0001f3a1</span>\n'
@@ -122,9 +156,9 @@ def expired_card(l, today):
             f'    <span class="collect expired-tag">Expired</span>\n'
             f'  </div>\n'
             f'  <div class="meta">\n'
-            f'    <span class="pill date">\U0001f4c5 {fmt_med(drop)}</span>\n'
+            f'    <span class="pill date">\U0001f4c5 <time datetime="{l["drop_date"]}">{fmt_med(drop)}</time></span>\n'
             f'    <span class="pill">via {l.get("channel", "Official")}</span>\n'
-            f'    <span class="pill expired">expired ~{fmt_short(expiry_date(l["drop_date"]))}</span>\n'
+            f'    <span class="pill expired">expired ~<time datetime="{exp.isoformat()}">{fmt_short(exp)}</time></span>\n'
             f'  </div>\n'
             f'</div>')
 
@@ -132,8 +166,8 @@ def expired_card(l, today):
 def build():
     data = json.loads(DATA.read_text())
     slog = json.loads(LOG.read_text())
-    now = datetime.now(PKT)
-    today = now.date()
+    now = now_utc()
+    today = now.date()          # UTC date drives all day logic
     today_str = today.strftime("%Y-%m-%d")
 
     all_links = [l for d in data.get("days", []) for l in d.get("links", [])]
@@ -146,9 +180,18 @@ def build():
     today_spins = sum(amt(l) for l in today_links)
     last_drop = max((l["drop_date"] for l in live), default=None)
 
-    # trailing 3 days before today (the "Dec 8 to 10" figure): links that
-    # dropped on those days are all still live, so sum over live links.
-    trail3_days = [today - timedelta(days=i) for i in (3, 2, 1)]
+    # Headline date = newest drop batch (owner, Dec 14 2026): the title,
+    # hero date and top group follow the batch, switching only when the
+    # new UTC day's first link publishes. Falls back to the newest batch
+    # in data (all expired), then to today, when nothing is live.
+    batch_str = last_drop or max((l["drop_date"] for l in all_links),
+                                 default=today_str)
+    batch = datetime.strptime(batch_str, "%Y-%m-%d").date()
+
+    # trailing 3 days before the batch date (the "Dec 8 to 10" figure):
+    # links that dropped on those days are all still live, so sum over
+    # live links.
+    trail3_days = [batch - timedelta(days=i) for i in (3, 2, 1)]
     trail3_strs = {d.strftime("%Y-%m-%d") for d in trail3_days}
     trail3_spins = sum(amt(l) for l in live if l.get("drop_date") in trail3_strs)
     if trail3_days[0].month == trail3_days[-1].month:
@@ -179,12 +222,8 @@ def build():
             "last_drop": last_drop,
         })
         entries[ds] = e
-    if today_str not in bucket_dates:
-        # no drops yet today: keep a fresh no-drop line for today
-        e = entries.get(today_str, {"date": today_str})
-        e.update({"new": 0, "live": n_live, "spins": total,
-                  "amounts": [], "last_drop": last_drop})
-        entries[today_str] = e
+    # No synthetic no-drop line (owner, Dec 14 2026): the log lists real
+    # drop days only, matching the headline-date rule.
     ordered = [entries[k] for k in sorted(entries, reverse=True)][:30]
     LOG.write_text(json.dumps({"entries": ordered}, indent=2) + "\n")
 
@@ -196,37 +235,38 @@ def build():
         sub = (f"{len(today_links)} new link{s} today ({today_spins} spins) "
                f"\u2014 {n_live} verified links live")
     else:
-        sub = (f"{n_live} verified links from {fmt_short(datetime.strptime(last_drop, '%Y-%m-%d').date())} "
-               f"\u2014 no new drops yet today")
+        sub = (f"{n_live} verified links live \u2014 latest drops "
+               f"{fmt_short(batch)}")
 
     hero = (f'<div class="hero">\n'
             f'<h1>Coin Master Free Spins Today</h1>\n'
-            f'<p class="hero-date">\U0001f4c5 {fmt_long(today)}</p>\n'
+            f'<p class="hero-date">\U0001f4c5 {fmt_long(batch)}</p>\n'
             f'<p class="bigtotal-line">\U0001fa99 <b>{total}</b> FREE SPINS STILL LIVE</p>\n'
             f'<p class="bigtotal-sub">{sub}</p>\n'
             f'</div>')
 
-    # link groups, newest drop date first
+    # link groups, newest drop date first. The top group is the newest
+    # batch: "Today's drops" only when the batch is today's UTC date,
+    # otherwise "Latest drops" — never an empty today block (owner,
+    # Dec 14 2026).
     groups = {}
     for l in live:
         groups.setdefault(l["drop_date"], []).append(l)
     inner = ""
     if not live:
-        inner = ('<div class="empty">Today\u2019s links are being checked right now.<br>'
+        inner = ('<div class="empty">Links are being checked right now.<br>'
                  'New verified links appear here as soon as they drop. Check back soon.</div>')
     else:
-        # "Today's drops" subhead is always present; empty days get the
-        # slim line under it (never a big empty box). Days WITH drops get
-        # their subhead from the group loop below — never twice.
-        if today_str not in groups:
-            inner += '<h3 class="subhead">\U0001f195 Today\'s drops</h3>\n'
-            inner += (f'<p class="slim-note">No new drops yet today ({fmt_short(today)}) '
-                      f'\u2014 new links land here the moment they drop.</p>\n')
         for dstr in sorted(groups, reverse=True):
-            label = "\U0001f195 Today's drops" if dstr == today_str else \
-                f"Still active \u2014 {fmt_short(datetime.strptime(dstr, '%Y-%m-%d').date())}"
+            d = datetime.strptime(dstr, "%Y-%m-%d").date()
+            if dstr == batch_str:
+                label = (f"\U0001f195 Today's drops ({fmt_short(d)})"
+                         if batch == today else
+                         f"\U0001f195 Latest drops ({fmt_short(d)})")
+            else:
+                label = f"Still active \u2014 {fmt_short(d)}"
             inner += f'<h3 class="subhead">{label}</h3>\n'
-            inner += "\n".join(card(l, today) for l in groups[dstr]) + "\n"
+            inner += "\n".join(card(l, today, now) for l in groups[dstr]) + "\n"
     # Recently expired (owner fix Dec 14): expired links leave the live
     # board the sweep their expiry passes and sit greyed here for
     # RECENT_DAYS, so nobody taps a dead Collect button.
@@ -240,31 +280,28 @@ def build():
         inner += "\n".join(expired_card(l, today) for l in expired) + "\n"
     links_block = ('<div class="links">\n' + inner.rstrip("\n") + "\n" + REPORT_DIV)
 
-    updated = parse_dt(data.get("updated", ""))
-    upd_str = (f"{fmt_long(updated.date())} at {fmt_time(updated)}"
-               if updated else "—")
-    trustbar = (f'\u2713 Updated <b>{upd_str}</b> &nbsp;\u00b7&nbsp; <b>{n_live}</b> '
+    updated = parse_dt(data.get("updated", "")) or now
+    trustbar = (f'\u2713 Updated <b><time datetime="{iso_z(updated)}" data-rel="updated">'
+                f'{fmt_long(updated.date())} at {fmt_time(updated)}</time></b> '
+                f'&nbsp;\u00b7&nbsp; <b>{n_live}</b> '
                 f'links checked &nbsp;\u00b7&nbsp; <b>{n_live}</b> live')
 
+    # Real drop days only (owner, Dec 14 2026): no "No new drops yet"
+    # lines — a missing date in the log means nothing dropped that day.
     log_lines = ""
-    for e in ordered[:7]:
+    shown = 0
+    for e in ordered:
+        if shown >= 7:
+            break
+        if not e.get("new"):
+            continue
+        shown += 1
         ds = fmt_short(datetime.strptime(e["date"], "%Y-%m-%d").date())
-        if e.get("new"):
-            amts = ", ".join(str(a) for a in e.get("amounts", []))
-            tail = f" \u2014 {e.get('spins', 0)} spins ({amts})" if amts else \
-                f" \u2014 {e.get('spins', 0)} spins"
-            log_lines += (f'<div class="logline"><b>{ds}:</b> {e["new"]} new link'
-                          f'{"s" if e["new"] != 1 else ""}{tail}</div>\n')
-        else:
-            if e.get("live"):
-                ld = e.get("last_drop")
-                ld_s = fmt_short(datetime.strptime(ld, "%Y-%m-%d").date()) if ld else ""
-                log_lines += (f'<div class="logline"><b>{ds}:</b> No new drops yet \u2014 '
-                              f'{e["live"]} links from {ld_s} still live, re-verified '
-                              f'\u2713 ({e.get("spins", 0)} spins)</div>\n')
-            else:
-                log_lines += (f'<div class="logline"><b>{ds}:</b> No new drops yet \u2014 '
-                              f'no live links right now.</div>\n')
+        amts = ", ".join(str(a) for a in e.get("amounts", []))
+        tail = f" \u2014 {e.get('spins', 0)} spins ({amts})" if amts else \
+            f" \u2014 {e.get('spins', 0)} spins"
+        log_lines += (f'<div class="logline"><b>{ds}:</b> {e["new"]} new link'
+                      f'{"s" if e["new"] != 1 else ""}{tail}</div>\n')
 
     # ---- 2,500-spins section (dynamic totals, re-rendered every build) ----
     # Copy is the approved Dec 11 draft. Totals come from data/links.json,
@@ -298,11 +335,16 @@ def build():
         assert n == 1, f"{name}: anchor found {n}x (expected 1)"
         html = re.sub(pat, repl, html, count=1, flags=re.S)
 
-    # 1. title date (3x: <title>, og:title, twitter:title)
+    # 1. title date = newest drop batch (3x: <title>, og:title, twitter:title)
     n = len(re.findall(r"Coin Master Free Spins Today \([A-Z][a-z]{2} \d+\)", html))
     assert n == 3, f"title anchor found {n}x (expected 3)"
     html = re.sub(r"Coin Master Free Spins Today \([A-Z][a-z]{2} \d+\)",
-                  f"Coin Master Free Spins Today ({fmt_short(today)})", html)
+                  f"Coin Master Free Spins Today ({fmt_short(batch)})", html)
+    # 1b. schema dateModified + og:updated_time = last real update (UTC Z)
+    sub_once(r'"dateModified":"[^"]*"', f'"dateModified":"{iso_z(updated)}"',
+             "dateModified")
+    sub_once(r'(<meta property="og:updated_time" content=")[^"]*(")',
+             lambda m: m.group(1) + iso_z(updated) + m.group(2), "og:updated_time")
     # 2. hero block (no nested divs inside it)
     sub_once(r'<div class="hero">.*?</div>',
              lambda m: hero, "hero")
@@ -312,9 +354,9 @@ def build():
     # 4. links section (up to the trust-after div)
     sub_once(r'<div class="links">\n<h3 class="subhead">.*?\n</div>\n<div class="trust-after">',
              lambda m: links_block + '\n</div>\n<div class="trust-after">', "links")
-    # 5. trustbar line
-    sub_once(r'\u2713 Updated <b>[^<]+</b> &nbsp;\u00b7&nbsp; <b>\d+</b> links checked &nbsp;\u00b7&nbsp; <b>\d+</b> live',
-             trustbar, "trustbar")
+    # 5. trustbar line (Updated value is a <time> element since Dec 14)
+    sub_once(r'\u2713 Updated <b>.*?</b> &nbsp;\u00b7&nbsp; <b>\d+</b> links checked &nbsp;\u00b7&nbsp; <b>\d+</b> live',
+             lambda m: trustbar, "trustbar")
     # 6. daily spin log lines
     sub_once(r'(<h2>\U0001f4c5 Daily Spin Log</h2>\n).*?(\n</div>\n<div class="logbox">)',
              lambda m: m.group(1) + log_lines.rstrip("\n") + m.group(2), "log")
@@ -332,8 +374,21 @@ def build():
         html = html.replace(anchor, '</div>\n\n' + spins2500 + '\n\n<div class="claim">', 1)
 
     OUT.write_text(html)
+
+    # Sitemap: ONLY the homepage lastmod moves with builds (it really
+    # changes daily). Guide/other pages keep their content-change dates
+    # — a daily bump there would send Google a false signal (owner,
+    # Dec 14 2026).
+    sm = SITEMAP.read_text()
+    sm2, n_sm = re.subn(
+        r'(<loc>https://coinmasterfreespinsdaily\.com/</loc><lastmod>)[^<]*(</lastmod>)',
+        lambda m: m.group(1) + today_str + m.group(2), sm)
+    assert n_sm == 1, f"sitemap homepage anchor found {n_sm}x (expected 1)"
+    if sm2 != sm:
+        SITEMAP.write_text(sm2)
+
     print(f"built {OUT} ({len(html)} bytes, {n_live} live links, {total} spins, "
-          f"{len(today_links)} new today)")
+          f"{len(today_links)} new today, batch {batch_str})")
     return {"live": n_live, "total": total, "new_today": len(today_links)}
 
 

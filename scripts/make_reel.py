@@ -8,8 +8,8 @@ Port of Match Masters' scripts/make_reel.py, rebranded Purple & Gold
 vertical video with Purple & Gold overlays, and writes the pack texts.
 
 Usage:
-  TZ=Asia/Karachi python3 scripts/make_reel.py            # today's drops (PKT)
-  TZ=Asia/Karachi python3 scripts/make_reel.py --test     # synthetic test reel
+  python3 scripts/make_reel.py                            # today's drops (UTC)
+  python3 scripts/make_reel.py --test                     # synthetic test reel
   python3 scripts/make_reel.py --data /tmp/links.json --out-root /tmp/packs
 
 Output: brand/reels/daily/YYYY-MM-DD/{reel.mp4, caption.txt,
@@ -18,7 +18,7 @@ site link ONLY in the description, no coin links anywhere, no first
 comment at all).
 
 Rules (standing — do not weaken):
-- BREAKING-ONLY: a reel exists ONLY for genuine new drops TODAY (PKT). Links
+- BREAKING-ONLY: a reel exists ONLY for genuine new drops TODAY (UTC). Links
   are taken ONLY from days with drop_date == today. 0 today drops ->
   "SKIP: no new drops today — no reel", exit 0.
 - DAY TOTAL, not run count (MM Nov 16-17 lesson): the hook and the Short title
@@ -28,10 +28,9 @@ Rules (standing — do not weaken):
 - Cap 4 link cards in the video (MM rule). If today dropped more than 4, the
   video shows the LATEST 4 + a "+N MORE ON THE SITE" segment; the first
   site carries the full list (the claim path must be complete).
-- Dates anchored to Asia/Karachi ALWAYS (MM lesson: the VM system date is UTC;
-  a bare date.today() puts overnight runs in the wrong folder).
-  TZ=Asia/Karachi on the command line is belt-and-braces; the script itself
-  uses ZoneInfo("Asia/Karachi").
+- Dates anchored to UTC ALWAYS (owner, Dec 14 2026: the site's day
+  logic is UTC, so the reel's "today" is the UTC drop date and the
+  output folder is the UTC date).
 - No comment.txt ever exists: verify_pack asserts it is absent (a stale one
   left in the output dir is deleted on every build). Fix the DATA, not the
   txt files, and re-check the caption after every regeneration.
@@ -75,7 +74,7 @@ SITE_URL = "https://coinmasterfreespinsdaily.com/"
 SITE_HOST = "coinmasterfreespinsdaily.com"
 SEG = 2.5          # seconds per text segment
 MAX_CARDS = 4
-PKT = ZoneInfo("Asia/Karachi")
+UTC = datetime.timezone.utc
 EXPIRY_DAYS = 3    # mirror scripts/build.py
 
 
@@ -136,7 +135,7 @@ def is_live(link, today) -> bool:
 
 
 def today_drops(data, today_str, today):
-    """All live links dropped today (PKT), latest first, deduped by URL."""
+    """All live links dropped today (UTC), latest first, deduped by URL."""
     out = []
     for day in data.get("days", []):
         if day.get("date", "") != today_str:
@@ -312,7 +311,7 @@ def main():
     ap.add_argument("--rebuild-bg", action="store_true")
     args = ap.parse_args()
 
-    now = datetime.datetime.now(PKT)
+    now = datetime.datetime.now(UTC)
     today = now.date()
     today_str = today.isoformat()
     breaking = now.hour >= 12  # wording only; reel is today-only in both modes
