@@ -248,7 +248,7 @@ def build():
             f'<p class="bigtotal-sub">{sub}</p>\n'
             + ('<div class="pdfdl">\n'
                '<p>All of today\'s live links in one PDF, updated daily.</p>\n'
-               '<a href="/coin-master-free-spins-links.pdf" download '
+               '<a href="/coin-master-free-spins-links.pdf" target="_blank" rel="noopener" '
                'onclick="if(window.gtag){gtag(\'event\',\'pdf_download\','
                '{event_category:\'engagement\',event_label:\'daily_links_pdf\'});}">'
                '\U0001f4c4 Download today\'s links (PDF)</a>\n'
