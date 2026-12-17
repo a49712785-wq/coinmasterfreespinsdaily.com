@@ -233,24 +233,19 @@ def build():
         sub = "No live links right now \u2014 check back after the next official drop."
     elif batch == today:
         s = "s" if bn != 1 else ""
-        sub = (f"{fmt_short(batch)}: {bn} new free spins link{s} worth "
-               f"{bs} spins. {n_live} links ({total:,} spins) are live right now.")
+        sub = f"{fmt_short(batch)}: {bn} new link{s} worth {bs} spins \u00b7 {n_live} live now"
     else:
         s = "s" if bn != 1 else ""
-        sub = (f"Latest drops {fmt_short(batch)}: {bn} link{s} worth "
-               f"{bs} spins. {n_live} links ({total:,} spins) are still live.")
-    intro2 = ("Open this page on the phone where Coin Master is installed "
-              "and tap Collect on each link.")
-    intro3 = ("Links last about 3 days, so collect the oldest live ones first."
-              if n_live else "")
+        sub = f"Latest drops {fmt_short(batch)}: {bn} link{s} worth {bs} spins \u00b7 {n_live} live now"
 
+    # Compact hero (owner, Dec 18 2026): heading + date + one counts
+    # line + PDF button only, so the first card is in the first view.
+    # The collect instructions moved below the cards (collect-note).
     hero = (f'<div class="hero">\n'
             f'<h1>Coin Master Free Spins Today</h1>\n'
             f'<p class="hero-date">\U0001f4c5 {fmt_long(batch)}</p>\n'
             f'<p class="bigtotal-line">\U0001fa99 <b>{total:,}</b> FREE SPINS STILL LIVE</p>\n'
             f'<p class="bigtotal-sub">{sub}</p>\n'
-            f'<p class="hero-intro">{intro2}</p>\n'
-            + (f'<p class="hero-intro">{intro3}</p>\n' if intro3 else "")
             + ('<div class="pdfdl">\n'
                '<p>All of today\'s live links in one PDF, updated daily.</p>\n'
                '<a href="/coin-master-free-spins-links.pdf" download '
@@ -282,6 +277,12 @@ def build():
                 label = f"Still active from {fmt_short(d)}"
             inner += f'<h3 class="subhead">{label}</h3>\n'
             inner += "\n".join(card(l, today, now) for l in groups[dstr]) + "\n"
+        # Collect instructions (moved out of the hero, owner Dec 18
+        # 2026): guidance stays on the page, cards get the first view.
+        inner += ('<p class="collect-note">Open this page on the phone where '
+                  'Coin Master is installed and tap Collect on each link. '
+                  'Links last about 3 days, so collect the oldest live ones '
+                  'first.</p>\n')
     # Recently expired (owner fix Dec 14): expired links leave the live
     # board the sweep their expiry passes and sit greyed here for
     # RECENT_DAYS, so nobody taps a dead Collect button.
