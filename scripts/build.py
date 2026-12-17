@@ -112,34 +112,28 @@ def is_recently_expired(link, today):
         return False
 
 def card(l, today, now):
+    # Clean PDF-style card (owner, Dec 18 2026): amount headline, NEW
+    # tag, one meta line. Checked/src facts live once in the trust
+    # bar below the cards, not repeated on every card.
     drop = datetime.strptime(l["drop_date"], "%Y-%m-%d").date()
     exp = expiry_date(l["drop_date"])
-    checked = parse_dt(l.get("checked_at", ""))
-    checked_pill = (f'<span class="pill ok">\u2713 <time datetime="{iso_z(checked)}" '
-                    f'data-rel="checked">checked {fmt_time(checked)}</time></span>'
-                    if checked else "")
     url = l["url"].replace("&", "&amp;")
-    # "Added" badge (owner, Dec 14): rolling 24 hours, not calendar-today
-    # — a link added 23:00 UTC is still "today" for a US visitor. Late
-    # finds (the EMAIL link lands a day after its drop date) stay visible.
     added = parse_dt(l.get("added_at", ""))
-    badge = (f'    <span class="pill newb">\U0001f195 Added <time datetime="{iso_z(added)}" '
-             f'data-rel="added">{fmt_time(added)}</time></span>\n'
-             if added and timedelta(0) <= now - added <= timedelta(hours=24) else "")
-    return (f'<a class="gift" href="{url}" rel="nofollow noopener" data-code="{l["code"]}">\n'
+    is_new = bool(added and timedelta(0) <= now - added <= timedelta(hours=24))
+    newtag = '<span class="newtag">NEW today</span>' if is_new else ""
+    if added:
+        added_txt = (f'Added <time datetime="{iso_z(added)}" '
+                     f'data-rel="added">{fmt_time(added)}</time>')
+    else:
+        added_txt = f'Added <time datetime="{l["drop_date"]}">{fmt_med(drop)}</time>'
+    amount = amt(l)
+    headline = f"{amount} Free Spins" if amount else "Free Spins"
+    return (f'<a class="gift clean" href="{url}" rel="nofollow noopener" data-code="{l["code"]}">\n'
             f'  <div class="top">\n'
-            f'    <span class="coin">\U0001f3a1</span>\n'
-            f'    <div><div class="reward">Free Spins</div>\n'
-            f'    <div class="amt">{amt(l)} spins</div></div>\n'
-            f'    <span class="collect">Collect \u2192</span>\n'
-            f'  </div>\n'
-            f'  <div class="meta">\n'
-            f'{badge}'
-            f'    <span class="pill date">\U0001f4c5 <time datetime="{l["drop_date"]}">{fmt_med(drop)}</time></span>\n'
-            f'    {checked_pill}\n'
-            f'    <span class="pill">via {l.get("channel", "Official")}</span>\n'
-            f'    <span class="pill">src: official gift link</span>\n'
-            f'    <span class="pill exp2">\u23f3 expires ~<time datetime="{exp.isoformat()}">{fmt_short(exp)}</time></span>\n'
+            f'    <div><div class="amtline">{headline} {newtag}</div>\n'
+            f'    <div class="metaline">{added_txt} \u00b7 via {l.get("channel", "Official")} '
+            f'\u00b7 expires ~<time datetime="{exp.isoformat()}">{fmt_short(exp)}</time></div></div>\n'
+            f'    <span class="collect">Collect</span>\n'
             f'  </div>\n'
             f'</a>')
 

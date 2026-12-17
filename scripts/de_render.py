@@ -29,33 +29,28 @@ def _fmt_time(dt):
 
 
 def _card_de(l, today, now, amt, parse_dt, iso_z, expiry_date):
+    # Clean PDF-style card mirrored from English (owner, Dec 18 2026).
     drop = datetime.strptime(l["drop_date"], "%Y-%m-%d").date()
     exp = expiry_date(l["drop_date"])
-    checked = parse_dt(l.get("checked_at", ""))
-    checked_pill = (f'<span class="pill ok">\u2713 <time datetime="{iso_z(checked)}" '
-                    f'data-rel="checked">{STRINGS["checked_word"]} {_fmt_time(checked)}</time></span>'
-                    if checked else "")
     url = l["url"].replace("&", "&amp;")
     added = parse_dt(l.get("added_at", ""))
-    badge = (f'    <span class="pill newb">\U0001f195 {STRINGS["badge_new"]}, '
-             f'<time datetime="{iso_z(added)}" data-rel="added">{_fmt_time(added)}</time> '
-             f'hinzugefügt</span>\n'
-             if added and timedelta(0) <= now - added <= timedelta(hours=24) else "")
+    is_new = bool(added and timedelta(0) <= now - added <= timedelta(hours=24))
+    newtag = f'<span class="newtag">{STRINGS["badge_new"]} heute</span>' if is_new else ""
+    if added:
+        added_txt = (f'Hinzugefügt <time datetime="{iso_z(added)}" '
+                     f'data-rel="added">{_fmt_time(added)}</time>')
+    else:
+        added_txt = f'Hinzugefügt <time datetime="{l["drop_date"]}">{_fmt_date(drop, long=True)}</time>'
+    channel = STRINGS["channels"].get(l.get("channel", "Official"), l.get("channel", "Official"))
     exp_tag = f'<time datetime="{exp.isoformat()}">{_fmt_date(exp)}</time>'
-    return (f'<a class="gift" href="{url}" rel="nofollow noopener" data-code="{l["code"]}">\n'
+    amount = amt(l)
+    headline = f"{_fmt_num(amount)} Gratis-Spins" if amount else STRINGS["card_title"]
+    return (f'<a class="gift clean" href="{url}" rel="nofollow noopener" data-code="{l["code"]}">\n'
             f'  <div class="top">\n'
-            f'    <span class="coin">\U0001f3a1</span>\n'
-            f'    <div><div class="reward">{STRINGS["card_title"]}</div>\n'
-            f'    <div class="amt">{STRINGS["amt"].format(x=amt(l))}</div></div>\n'
-            f'    <span class="collect">{STRINGS["collect"]}</span>\n'
-            f'  </div>\n'
-            f'  <div class="meta">\n'
-            f'{badge}'
-            f'    <span class="pill date">\U0001f4c5 <time datetime="{l["drop_date"]}">{_fmt_date(drop, long=True)}</time></span>\n'
-            f'    {checked_pill}\n'
-            f'    <span class="pill">{STRINGS["via"].format(channel=STRINGS["channels"].get(l.get("channel", "Official"), l.get("channel", "Official")))}</span>\n'
-            f'    <span class="pill">{STRINGS["src"]}</span>\n'
-            f'    <span class="pill exp2">\u23f3 {STRINGS["expires"].format(date=exp_tag)}</span>\n'
+            f'    <div><div class="amtline">{headline} {newtag}</div>\n'
+            f'    <div class="metaline">{added_txt} \u00b7 {STRINGS["via"].format(channel=channel)} '
+            f'\u00b7 {STRINGS["expires"].format(date=exp_tag)}</div></div>\n'
+            f'    <span class="collect">{STRINGS["collect"].replace(" \u2192", "")}</span>\n'
             f'  </div>\n'
             f'</a>')
 
