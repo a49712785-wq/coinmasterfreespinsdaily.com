@@ -251,6 +251,13 @@ def build():
             f'<p class="bigtotal-sub">{sub}</p>\n'
             f'<p class="hero-intro">{intro2}</p>\n'
             + (f'<p class="hero-intro">{intro3}</p>\n' if intro3 else "")
+            + ('<div class="pdfdl">\n'
+               '<p>All of today\'s live links in one PDF, updated daily.</p>\n'
+               '<a href="/coin-master-free-spins-links.pdf" download '
+               'onclick="if(window.gtag){gtag(\'event\',\'pdf_download\','
+               '{event_category:\'engagement\',event_label:\'daily_links_pdf\'});}">'
+               '\U0001f4c4 Download today\'s links (PDF)</a>\n'
+               '</div>\n' if n_live else "")
             + f'</div>')
 
     # link groups, newest drop date first. The top group is the newest
@@ -467,6 +474,16 @@ def build():
     assert n_de == 1, f"sitemap /de/ anchor found {n_de}x (expected 1)"
     if sm2 != sm:
         SITEMAP.write_text(sm2)
+
+    # Daily links PDF (owner experiment, Dec 18 2026): regenerated from
+    # the same live list on every build, fixed URL at repo root. Guarded
+    # so a PDF failure can never break the homepage build.
+    try:
+        from make_pdf import generate as _pdf_generate
+        _pdf_path = _pdf_generate(live, today, amt, expiry_date, parse_dt, ROOT)
+        print(f"pdf: {_pdf_path.name} regenerated ({n_live} links)")
+    except Exception as e:  # noqa: BLE001 - PDF must never block the build
+        print(f"pdf: SKIPPED ({e})", file=sys.stderr)
 
     print(f"built {OUT} ({len(html)} bytes, {n_live} live links, {total} spins, "
           f"{len(today_links)} new today, batch {batch_str})")
