@@ -415,8 +415,11 @@ def build():
              "dateModified")
     sub_once(r'(<meta property="og:updated_time" content=")[^"]*(")',
              lambda m: m.group(1) + iso_z(updated) + m.group(2), "og:updated_time")
-    # 2. hero block (no nested divs inside it)
-    sub_once(r'<div class="hero">.*?</div>',
+    # 2. hero block. The hero contains a nested pdfdl div (Dec 18), so
+    # match up to the dayhead boundary, not the first closing div —
+    # the old first-close pattern left a stray </div> that closed the
+    # .wrap container early and spread the cards full-width.
+    sub_once(r'<div class="hero">.*?(?=\n<div class="dayhead">)',
              lambda m: hero, "hero")
     # 3. live badge
     sub_once(r'<span class="live">\d+ LIVE</span>',
@@ -442,6 +445,15 @@ def build():
         n_anchor = html.count(anchor)
         assert n_anchor == 1, f"2500 insert anchor found {n_anchor}x (expected 1)"
         html = html.replace(anchor, '</div>\n\n' + spins2500 + '\n\n<div class="claim">', 1)
+
+    # Div-balance guard (Dec 18): a stray closing div once closed the
+    # .wrap container early and spread the cards full-width on
+    # desktop. Fail the build instead of shipping unbalanced markup.
+    _depth = 0
+    for _m in re.finditer(r"<div\b|</div>", html):
+        _depth += -1 if _m.group(0).startswith("</") else 1
+        assert _depth >= 0, f"div balance went negative at {_m.start()}"
+    assert _depth == 0, f"div balance ended at {_depth}, expected 0"
 
     OUT.write_text(html)
 
