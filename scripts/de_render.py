@@ -92,8 +92,9 @@ def render_de(live, expired, batch, today, now, updated_dt, ordered,
               ".langswitch a{color:var(--mut)}")
     # Reuse GA + AdSense snippets from the English head verbatim.
     ga = re.search(r"<!-- Google tag.*?gtag\('config'[^<]*</script>", en_html, re.S)
+    clarity = re.search(r"<script type=\"text/javascript\">\s*\(function\(c,l,a,r,i,t,y\).*?zuyhodrucy.*?\</script>", en_html, re.S)
     ads = re.search(r'<script async src="https://pagead2[^>]*></script>', en_html)
-    head_scripts = (ga.group(0) if ga else "") + ("\n" + ads.group(0) if ads else "")
+    head_scripts = (ga.group(0) if ga else "") + ("\n" + clarity.group(0) if clarity else "") + ("\n" + ads.group(0) if ads else "")
 
     title = S["title_template"].format(date=_fmt_date(batch))
     if n_live == 0:
