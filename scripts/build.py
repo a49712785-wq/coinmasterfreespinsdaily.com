@@ -157,6 +157,64 @@ def expired_card(l, today):
             f'</div>')
 
 
+# --- Redirect tracking (owner test-publish go, Dec 18 2026) ---
+# /go/<code>/ pages fire a GA4 pdf_collect event and instantly redirect
+# to the official reward URL. Pages are noindex + robots-disallowed +
+# never in the sitemap; destination identical for every visitor and
+# crawler. PDF cards switch to these URLs only on the owner's full go
+# after his phone deep-link test.
+GO_DIR = ROOT / "go"
+GA_ID = "G-65SS39MH1Y"
+
+def _go_page(l):
+    url = l["url"]
+    url_attr = url.replace("&", "&amp;")
+    import json as _json
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Opening your Coin Master reward</title>
+<meta http-equiv="refresh" content="0; url={url_attr}">
+<script src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('js',new Date());gtag('config','{GA_ID}');
+gtag('event','pdf_collect',{{code:'{l["code"]}',channel:'{l.get("channel", "Official")}',amount:{amt(l)},drop_date:'{l["drop_date"]}',transport_type:'beacon'}});
+location.replace({_json.dumps(url)});
+</script>
+</head>
+<body>
+<p>Opening your Coin Master reward&hellip; <a href="{url_attr}">Tap here if it does not open</a>.</p>
+</body>
+</html>
+"""
+
+def _write_go_pages(all_links):
+    """One redirect page per known link (live + retained expired, so a
+    PDF saved days ago still resolves). Stale pages are removed."""
+    GO_DIR.mkdir(exist_ok=True)
+    codes = set()
+    for l in all_links:
+        code = l["code"]
+        codes.add(code)
+        page = _go_page(l)
+        assert 'content="noindex, nofollow"' in page, f"go page {code} lost noindex"
+        assert l["url"].replace("&", "&amp;") in page, f"go page {code} lost official URL"
+        assert "pdf_collect" in page, f"go page {code} lost tracking event"
+        d = GO_DIR / code
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(page)
+    for d in GO_DIR.iterdir():
+        if d.is_dir() and d.name not in codes:
+            (d / "index.html").unlink(missing_ok=True)
+            d.rmdir()
+    assert "/go/" not in SITEMAP.read_text(), "sitemap must never list /go/ pages"
+    print(f"go pages: {len(codes)} redirect pages written")
+
+
 def build():
     data = json.loads(DATA.read_text())
     slog = json.loads(LOG.read_text())
@@ -481,6 +539,8 @@ def build():
     assert n_de == 1, f"sitemap /de/ anchor found {n_de}x (expected 1)"
     if sm2 != sm:
         SITEMAP.write_text(sm2)
+
+    _write_go_pages(all_links)
 
     # Daily links PDF (owner experiment, Dec 18 2026): regenerated from
     # the same live list on every build, fixed URL at repo root. Guarded
