@@ -218,6 +218,26 @@ def _write_go_pages(all_links):
     print(f"go pages: {len(codes)} redirect pages written")
 
 
+_COLLECT_TRACK_MARKER = "cm-collect-track"
+def _inject_collect_tracking(html, lang):
+    """Homepage Collect clicks counted with a GA4 event (no redirect on
+    the homepage: the click itself is the measurable moment). Owner
+    full go Dec 18, 2026."""
+    if _COLLECT_TRACK_MARKER in html:
+        return html
+    script = f"""<script>
+/* {_COLLECT_TRACK_MARKER}: count Collect clicks per link code */
+document.querySelectorAll('a.gift.clean').forEach(function(a){{
+  a.addEventListener('click',function(){{
+    if(window.gtag){{gtag('event','collect_click',{{code:a.getAttribute('data-code'),page_lang:'{lang}',transport_type:'beacon'}});}}
+  }});
+}});
+</script>
+"""
+    assert "</body>" in html, "no </body> to inject collect tracking"
+    return html.replace("</body>", script + "</body>", 1)
+
+
 def build():
     data = json.loads(DATA.read_text())
     slog = json.loads(LOG.read_text())
@@ -510,6 +530,7 @@ def build():
         assert _depth >= 0, f"div balance went negative at {_m.start()}"
     assert _depth == 0, f"div balance ended at {_depth}, expected 0"
 
+    html = _inject_collect_tracking(html, "en")
     OUT.write_text(html)
 
     # German homepage (/de/): same data, same board computation, same
@@ -518,6 +539,7 @@ def build():
     de_html = render_de(live, expired, batch, today, now, updated, ordered,
                         amt, parse_dt, iso_z, expiry_date, html)
     (ROOT / "de").mkdir(exist_ok=True)
+    de_html = _inject_collect_tracking(de_html, "de")
     (ROOT / "de" / "index.html").write_text(de_html)
 
     # Hreflang guard: the EN/DE cluster must stay reciprocal on every
