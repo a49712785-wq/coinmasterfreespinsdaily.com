@@ -693,7 +693,7 @@ def gmail_gift_finds(now, today, earliest_new, seen_codes):
                 continue
             finds.append({'code': code, 'amount': amount,
                           'channel': PREFIX_CHANNEL.get(prefix_of(code), 'Official'),
-                          'drop_date': str(drop), 'posted_at': iso_z(parse_instant(item.get('added')) or datetime(drop.year, drop.month, drop.day, 12, tzinfo=UTC)),
+                          'drop_date': str(drop), 'posted_at': iso_z(datetime(drop.year, drop.month, drop.day, 12, tzinfo=UTC)),
                           'added_at': iso_z(now),
                           'checked_at': iso_z(now), 'last_status': 'ok',
                           'source': 'official gift link', 'url': url, 'source_url': url,
