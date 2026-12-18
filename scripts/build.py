@@ -456,6 +456,7 @@ def build():
     from de_render import render_de
     de_html = render_de(live, expired, batch, today, now, updated, ordered,
                         amt, parse_dt, iso_z, expiry_date, html)
+    assert "zuyhodrucy" in html and "zuyhodrucy" in de_html, "Clarity tag missing"
     (ROOT / "de").mkdir(exist_ok=True)
     (ROOT / "de" / "index.html").write_text(de_html)
 
