@@ -1,22 +1,17 @@
 # Search / retrieval AI crawlers: welcome -- they cite and refer readers.
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /go/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /go/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /go/
 
 User-agent: Claude-SearchBot
 Allow: /
-Disallow: /go/
 
 User-agent: *
 Allow: /
-Disallow: /go/
 
 Sitemap: https://coinmasterfreespinsdaily.com/sitemap.xml

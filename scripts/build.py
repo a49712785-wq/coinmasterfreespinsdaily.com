@@ -157,87 +157,6 @@ def expired_card(l, today):
             f'</div>')
 
 
-# --- Redirect tracking (owner test-publish go, Dec 18 2026) ---
-# /go/<code>/ pages fire a GA4 pdf_collect event and instantly redirect
-# to the official reward URL. Pages are noindex + robots-disallowed +
-# never in the sitemap; destination identical for every visitor and
-# crawler. PDF cards switch to these URLs only on the owner's full go
-# after his phone deep-link test.
-GO_DIR = ROOT / "go"
-GA_ID = "G-65SS39MH1Y"
-
-def _go_page(l):
-    url = l["url"]
-    url_attr = url.replace("&", "&amp;")
-    import json as _json
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Opening your Coin Master reward</title>
-<meta http-equiv="refresh" content="1; url={url_attr}">
-<link rel="preconnect" href="https://rewards.coinmaster.com">
-<link rel="dns-prefetch" href="https://rewards.coinmaster.com">
-<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<script>
-window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
-gtag('js',new Date());gtag('config','{GA_ID}');
-var _done=false;function _go(){{if(_done)return;_done=true;location.replace({_json.dumps(url)});}}
-gtag('event','pdf_collect',{{code:'{l["code"]}',channel:'{l.get("channel", "Official")}',amount:{amt(l)},drop_date:'{l["drop_date"]}',transport_type:'beacon',event_callback:_go,event_timeout:300}});
-setTimeout(_go,350);
-</script>
-</head>
-<body>
-<p>Opening your Coin Master reward&hellip; <a href="{url_attr}">Tap here if it does not open</a>.</p>
-</body>
-</html>
-"""
-
-def _write_go_pages(all_links):
-    """One redirect page per known link (live + retained expired, so a
-    PDF saved days ago still resolves). Stale pages are removed."""
-    GO_DIR.mkdir(exist_ok=True)
-    codes = set()
-    for l in all_links:
-        code = l["code"]
-        codes.add(code)
-        page = _go_page(l)
-        assert 'content="noindex, nofollow"' in page, f"go page {code} lost noindex"
-        assert l["url"].replace("&", "&amp;") in page, f"go page {code} lost official URL"
-        assert "pdf_collect" in page, f"go page {code} lost tracking event"
-        d = GO_DIR / code
-        d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page)
-    for d in GO_DIR.iterdir():
-        if d.is_dir() and d.name not in codes:
-            (d / "index.html").unlink(missing_ok=True)
-            d.rmdir()
-    assert "/go/" not in SITEMAP.read_text(), "sitemap must never list /go/ pages"
-    print(f"go pages: {len(codes)} redirect pages written")
-
-
-_COLLECT_TRACK_MARKER = "cm-collect-track"
-def _inject_collect_tracking(html, lang):
-    """Homepage Collect clicks counted with a GA4 event (no redirect on
-    the homepage: the click itself is the measurable moment). Owner
-    full go Dec 18, 2026."""
-    if _COLLECT_TRACK_MARKER in html:
-        return html
-    script = f"""<script>
-/* {_COLLECT_TRACK_MARKER}: count Collect clicks per link code */
-document.querySelectorAll('a.gift.clean').forEach(function(a){{
-  a.addEventListener('click',function(){{
-    if(window.gtag){{gtag('event','collect_click',{{code:a.getAttribute('data-code'),page_lang:'{lang}',transport_type:'beacon'}});}}
-  }});
-}});
-</script>
-"""
-    assert "</body>" in html, "no </body> to inject collect tracking"
-    return html.replace("</body>", script + "</body>", 1)
-
-
 def build():
     data = json.loads(DATA.read_text())
     slog = json.loads(LOG.read_text())
@@ -530,7 +449,6 @@ def build():
         assert _depth >= 0, f"div balance went negative at {_m.start()}"
     assert _depth == 0, f"div balance ended at {_depth}, expected 0"
 
-    html = _inject_collect_tracking(html, "en")
     OUT.write_text(html)
 
     # German homepage (/de/): same data, same board computation, same
@@ -539,7 +457,6 @@ def build():
     de_html = render_de(live, expired, batch, today, now, updated, ordered,
                         amt, parse_dt, iso_z, expiry_date, html)
     (ROOT / "de").mkdir(exist_ok=True)
-    de_html = _inject_collect_tracking(de_html, "de")
     (ROOT / "de" / "index.html").write_text(de_html)
 
     # Hreflang guard: the EN/DE cluster must stay reciprocal on every
@@ -564,8 +481,6 @@ def build():
     assert n_de == 1, f"sitemap /de/ anchor found {n_de}x (expected 1)"
     if sm2 != sm:
         SITEMAP.write_text(sm2)
-
-    _write_go_pages(all_links)
 
     # Daily links PDF (owner experiment, Dec 18 2026): regenerated from
     # the same live list on every build, fixed URL at repo root. Guarded

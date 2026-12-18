@@ -130,7 +130,7 @@ def _card(c, y, link, is_today, amt, expiry_date, parse_dt):
     c.setFillColor(white)
     c.setFont("Helvetica-Bold", 11)
     c.drawCentredString(px + pw / 2, py + 9, "Collect")
-    c.linkURL(f"https://coinmasterfreespinsdaily.com/go/{link['code']}/", (x0, y - h, x1, y), relative=0)
+    c.linkURL(link["url"], (x0, y - h, x1, y), relative=0)
     return y - h - 7
 
 

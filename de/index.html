@@ -868,13 +868,5 @@ ol.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:3
   });
 })();
 </script>
-<script>
-/* cm-collect-track: count Collect clicks per link code */
-document.querySelectorAll('a.gift.clean').forEach(function(a){
-  a.addEventListener('click',function(){
-    if(window.gtag){gtag('event','collect_click',{code:a.getAttribute('data-code'),page_lang:'de',transport_type:'beacon'});}
-  });
-});
-</script>
 </body>
 </html>
