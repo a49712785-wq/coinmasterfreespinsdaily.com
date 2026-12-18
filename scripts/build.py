@@ -177,13 +177,16 @@ def _go_page(l):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Opening your Coin Master reward</title>
-<meta http-equiv="refresh" content="0; url={url_attr}">
-<script src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<meta http-equiv="refresh" content="1; url={url_attr}">
+<link rel="preconnect" href="https://rewards.coinmaster.com">
+<link rel="dns-prefetch" href="https://rewards.coinmaster.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
 gtag('js',new Date());gtag('config','{GA_ID}');
-gtag('event','pdf_collect',{{code:'{l["code"]}',channel:'{l.get("channel", "Official")}',amount:{amt(l)},drop_date:'{l["drop_date"]}',transport_type:'beacon'}});
-location.replace({_json.dumps(url)});
+var _done=false;function _go(){{if(_done)return;_done=true;location.replace({_json.dumps(url)});}}
+gtag('event','pdf_collect',{{code:'{l["code"]}',channel:'{l.get("channel", "Official")}',amount:{amt(l)},drop_date:'{l["drop_date"]}',transport_type:'beacon',event_callback:_go,event_timeout:300}});
+setTimeout(_go,350);
 </script>
 </head>
 <body>
