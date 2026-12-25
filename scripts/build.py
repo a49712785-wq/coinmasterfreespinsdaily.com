@@ -233,20 +233,14 @@ def build():
         sub = f"Latest drops {fmt_short(batch)}: {bn} link{s} worth {bs} spins \u00b7 {n_live} live now"
 
     # Compact hero (owner, Dec 18 2026): heading + date + one counts
-    # line + PDF button only, so the first card is in the first view.
+    # line only, so the first card is in the first view. (PDF removed
+    # Dec 25, 2026 on owner order: out of search intent.)
     # The collect instructions moved below the cards (collect-note).
     hero = (f'<div class="hero">\n'
             f'<h1>Coin Master Free Spins Today</h1>\n'
             f'<p class="hero-date">\U0001f4c5 {fmt_long(batch)}</p>\n'
             f'<p class="bigtotal-line">\U0001fa99 <b>{total:,}</b> FREE SPINS STILL LIVE</p>\n'
             f'<p class="bigtotal-sub">{sub}</p>\n'
-            + ('<div class="pdfdl">\n'
-               '<p>All of today\'s live links in one PDF, updated daily.</p>\n'
-               '<a href="/coin-master-free-spins-links.pdf" target="_blank" rel="noopener" '
-               'onclick="if(window.gtag){gtag(\'event\',\'pdf_download\','
-               '{event_category:\'engagement\',event_label:\'daily_links_pdf\'});}">'
-               '\U0001f4c4 Download today\'s links (PDF)</a>\n'
-               '</div>\n' if n_live else "")
             + f'</div>')
 
     # link groups, newest drop date first. The top group is the newest
@@ -409,8 +403,8 @@ def build():
              "dateModified")
     sub_once(r'(<meta property="og:updated_time" content=")[^"]*(")',
              lambda m: m.group(1) + iso_z(updated) + m.group(2), "og:updated_time")
-    # 2. hero block. The hero contains a nested pdfdl div (Dec 18), so
-    # match up to the dayhead boundary, not the first closing div —
+    # 2. hero block. Match up to the dayhead boundary, not the first
+    # closing div (nested divs) —
     # the old first-close pattern left a stray </div> that closed the
     # .wrap container early and spread the cards full-width.
     sub_once(r'<div class="hero">.*?(?=\n<div class="dayhead">)',
@@ -483,15 +477,6 @@ def build():
     if sm2 != sm:
         SITEMAP.write_text(sm2)
 
-    # Daily links PDF (owner experiment, Dec 18 2026): regenerated from
-    # the same live list on every build, fixed URL at repo root. Guarded
-    # so a PDF failure can never break the homepage build.
-    try:
-        from make_pdf import generate as _pdf_generate
-        _pdf_path = _pdf_generate(live, today, amt, expiry_date, parse_dt, ROOT)
-        print(f"pdf: {_pdf_path.name} regenerated ({n_live} links)")
-    except Exception as e:  # noqa: BLE001 - PDF must never block the build
-        print(f"pdf: SKIPPED ({e})", file=sys.stderr)
 
     print(f"built {OUT} ({len(html)} bytes, {n_live} live links, {total} spins, "
           f"{len(today_links)} new today, batch {batch_str})")
