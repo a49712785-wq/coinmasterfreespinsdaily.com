@@ -101,6 +101,22 @@
           ],
           "cmd_gift_id": 2280404,
           "cmd_time": "2026-12-31 07:00:15"
+        },
+        {
+          "code": "portal_4Do830s",
+          "amount": 300,
+          "channel": "Facebook",
+          "drop_date": "2026-12-31",
+          "posted_at": "2026-12-31T18:35:00Z",
+          "added_at": "2026-12-31T20:31:57Z",
+          "checked_at": "2026-12-31T20:31:57Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4Do830s",
+          "source_url": "https://coin-master.co/4Do830s",
+          "sources": [
+            "official-facebook"
+          ]
         }
       ]
     },
