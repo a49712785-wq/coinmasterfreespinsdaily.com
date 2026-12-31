@@ -117,6 +117,74 @@
           "sources": [
             "official-facebook"
           ]
+        },
+        {
+          "code": "portal_4DspBsy",
+          "amount": 0,
+          "label": "2 Free Sparks (Georgia)",
+          "channel": "Facebook",
+          "drop_date": "2026-12-31",
+          "posted_at": "2026-12-31T18:00:00Z",
+          "added_at": "2026-12-31T20:58:58Z",
+          "checked_at": "2026-12-31T20:58:58Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4DspBsy",
+          "source_url": "https://coin-master.co/4DspBsy",
+          "sources": [
+            "official-facebook"
+          ]
+        },
+        {
+          "code": "portal_4DgVK61",
+          "amount": 0,
+          "label": "Free Bomb (Thailand)",
+          "channel": "Facebook",
+          "drop_date": "2026-12-31",
+          "posted_at": "2026-12-31T18:00:00Z",
+          "added_at": "2026-12-31T20:58:58Z",
+          "checked_at": "2026-12-31T20:58:58Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4DgVK61",
+          "source_url": "https://coin-master.co/4DgVK61",
+          "sources": [
+            "official-facebook"
+          ]
+        },
+        {
+          "code": "portal_4k3MMl6",
+          "amount": 0,
+          "label": "2 Free Sparks (Japan)",
+          "channel": "Facebook",
+          "drop_date": "2026-12-31",
+          "posted_at": "2026-12-31T18:00:00Z",
+          "added_at": "2026-12-31T20:58:58Z",
+          "checked_at": "2026-12-31T20:58:58Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4k3MMl6",
+          "source_url": "https://coin-master.co/4k3MMl6",
+          "sources": [
+            "official-facebook"
+          ]
+        },
+        {
+          "code": "portal_4DriHUk",
+          "amount": 0,
+          "label": "2 Free Sparks (Australia)",
+          "channel": "Facebook",
+          "drop_date": "2026-12-31",
+          "posted_at": "2026-12-31T18:00:00Z",
+          "added_at": "2026-12-31T20:58:58Z",
+          "checked_at": "2026-12-31T20:58:58Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4DriHUk",
+          "source_url": "https://coin-master.co/4DriHUk",
+          "sources": [
+            "official-facebook"
+          ]
         }
       ]
     },

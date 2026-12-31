@@ -127,7 +127,7 @@ def card(l, today, now):
     else:
         added_txt = f'Added <time datetime="{l["drop_date"]}">{fmt_med(drop)}</time>'
     amount = amt(l)
-    headline = f"{amount} Free Spins" if amount else "Free Spins"
+    headline = l.get("label") or (f"{amount} Free Spins" if amount else "Free Spins")
     return (f'<a class="gift clean" href="{url}" rel="nofollow noopener" data-code="{l["code"]}">\n'
             f'  <div class="top">\n'
             f'    <div><div class="amtline">{headline} {newtag}</div>\n'

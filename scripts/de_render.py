@@ -44,7 +44,7 @@ def _card_de(l, today, now, amt, parse_dt, iso_z, expiry_date):
     channel = STRINGS["channels"].get(l.get("channel", "Official"), l.get("channel", "Official"))
     exp_tag = f'<time datetime="{exp.isoformat()}">{_fmt_date(exp)}</time>'
     amount = amt(l)
-    headline = f"{_fmt_num(amount)} Gratis-Spins" if amount else STRINGS["card_title"]
+    headline = l.get("label") or (f"{_fmt_num(amount)} Gratis-Spins" if amount else STRINGS["card_title"])
     return (f'<a class="gift clean" href="{url}" rel="nofollow noopener" data-code="{l["code"]}">\n'
             f'  <div class="top">\n'
             f'    <div><div class="amtline">{headline} {newtag}</div>\n'
