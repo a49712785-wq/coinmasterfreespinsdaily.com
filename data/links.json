@@ -185,6 +185,39 @@
           "sources": [
             "official-facebook"
           ]
+        },
+        {
+          "code": "portal_4k3nCmD",
+          "amount": 0,
+          "channel": "Facebook",
+          "drop_date": "2026-12-31",
+          "posted_at": "2026-12-31T23:05:00Z",
+          "added_at": "2026-12-31T23:18:51Z",
+          "checked_at": "2026-12-31T23:18:51Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4k3nCmD",
+          "source_url": "https://coin-master.co/4k3nCmD",
+          "sources": [
+            "official-facebook"
+          ],
+          "label": "2 Free Sparks (France)"
+        },
+        {
+          "code": "portal_4kF1ijp",
+          "amount": 300,
+          "channel": "Instagram",
+          "drop_date": "2026-12-31",
+          "posted_at": "2026-12-31T23:05:00Z",
+          "added_at": "2026-12-31T23:18:51Z",
+          "checked_at": "2026-12-31T23:18:51Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4kF1ijp",
+          "source_url": "https://coin-master.co/4kF1ijp",
+          "sources": [
+            "official-instagram"
+          ]
         }
       ]
     },
