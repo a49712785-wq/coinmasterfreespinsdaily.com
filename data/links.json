@@ -218,6 +218,40 @@
           "sources": [
             "official-instagram"
           ]
+        },
+        {
+          "code": "portal_4uhQefo",
+          "amount": 0,
+          "channel": "Instagram",
+          "drop_date": "2026-12-31",
+          "posted_at": "2026-12-31T13:38:00Z",
+          "added_at": "2026-12-31T23:50:05Z",
+          "checked_at": "2026-12-31T23:50:05Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4uhQefo",
+          "source_url": "https://coin-master.co/4uhQefo",
+          "sources": [
+            "official-instagram"
+          ],
+          "label": "Collect Free: 10 Hats"
+        },
+        {
+          "code": "portal_4ukRSwF",
+          "amount": 0,
+          "channel": "Instagram",
+          "drop_date": "2026-12-31",
+          "posted_at": "2026-12-31T23:38:00Z",
+          "added_at": "2026-12-31T23:50:05Z",
+          "checked_at": "2026-12-31T23:50:05Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4ukRSwF",
+          "source_url": "https://coin-master.co/4ukRSwF",
+          "sources": [
+            "official-instagram"
+          ],
+          "label": "Free Reward"
         }
       ]
     },
@@ -1185,6 +1219,6 @@
       ]
     }
   ],
-  "updated": "2026-12-31T22:57:56Z",
+  "updated": "2026-12-31T23:50:05Z",
   "holds": []
 }
