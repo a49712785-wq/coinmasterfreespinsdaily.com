@@ -19,6 +19,24 @@
           "sources": [
             "official-facebook"
           ]
+        },
+        {
+          "code": "portal_4Dn2ak3",
+          "amount": 0,
+          "label": "2 Free Spaceships (New York)",
+          "channel": "Facebook",
+          "drop_date": "2027-01-01",
+          "posted_at": "2027-01-01T05:05:00Z",
+          "added_at": "2027-01-01T05:33:59Z",
+          "checked_at": "2027-01-01T05:33:59Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4Dn2ak3",
+          "source_url": "https://coin-master.co/4Dn2ak3",
+          "sources": [
+            "official-facebook",
+            "official-instagram"
+          ]
         }
       ]
     },
