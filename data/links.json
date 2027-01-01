@@ -37,6 +37,22 @@
             "official-facebook",
             "official-instagram"
           ]
+        },
+        {
+          "code": "portal_4fPtrBQ",
+          "amount": 400,
+          "channel": "Facebook",
+          "drop_date": "2027-01-01",
+          "posted_at": "2027-01-01T08:05:00Z",
+          "added_at": "2027-01-01T09:05:52Z",
+          "checked_at": "2027-01-01T09:05:52Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4fPtrBQ",
+          "source_url": "https://www.facebook.com/coinmaster/",
+          "sources": [
+            "official-facebook"
+          ]
         }
       ]
     },
