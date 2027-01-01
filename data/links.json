@@ -1,6 +1,28 @@
 {
   "days": [
     {
+      "date": "2027-01-01",
+      "links": [
+        {
+          "code": "portal_4kB9YY8",
+          "amount": 0,
+          "label": "2 Free Sparks (Brazil)",
+          "channel": "Facebook",
+          "drop_date": "2027-01-01",
+          "posted_at": "2027-01-01T03:00:00Z",
+          "added_at": "2027-01-01T03:15:30Z",
+          "checked_at": "2027-01-01T03:15:30Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4kB9YY8",
+          "source_url": "https://coin-master.co/4kB9YY8",
+          "sources": [
+            "official-facebook"
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "links": [
         {
