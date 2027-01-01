@@ -1,0 +1,49 @@
+name: Link watch
+
+# MODE: "test" only finds and times links. Change it to "live" to publish.
+env:
+  MODE: test
+
+on:
+  schedule:
+    - cron: '35 3 * * *'    # main drops: about 03:35 to 09:15 UTC, every 2 minutes
+    - cron: '20 9 * * *'    # late email link: about 09:20 to 15:00 UTC
+    - cron: '10 15 * * *'   # evening: about 15:10 to 20:50 UTC
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'How many minutes to watch (0 = one check)'
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: link-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          # reel videos are large and not needed here
+          sparse-checkout: |
+            /*
+            !/brand/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Watch
+        env:
+          CM_GOAL: ${{ runner.temp }}/cm
+          MINUTES: ${{ github.event.inputs.minutes }}
+        run: |
+          git config user.name "Link watch"
+          git config user.email "actions@users.noreply.github.com"
+          if [ "${{ github.event_name }}" = "schedule" ]; then MINUTES=335; fi
+          python3 scripts/fast.py --mode "$MODE" --minutes "${MINUTES:-0}" --interval 120

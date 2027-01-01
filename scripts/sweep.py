@@ -59,7 +59,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GOAL = Path('/home/hatch/workspace/goals/coin-master-free-spins-daily-site')
+GOAL = Path(os.environ.get('CM_GOAL', '/home/hatch/workspace/goals/coin-master-free-spins-daily-site'))
 DATA = ROOT / 'data' / 'links.json'
 LOGF = ROOT / 'data' / 'status-log.json'
 COLLOG = GOAL / 'hidden_files' / 'collection.log'
