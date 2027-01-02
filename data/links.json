@@ -36,24 +36,6 @@
           "sources": [
             "official-instagram"
           ]
-        },
-        {
-          "code": "portal_4AKfPPT",
-          "amount": 0,
-          "label": "Free Sparks",
-          "channel": "Instagram",
-          "drop_date": "2027-01-02",
-          "posted_at": "2027-01-02T14:00:00Z",
-          "added_at": "2027-01-02T15:05:00Z",
-          "checked_at": "2027-01-02T15:05:00Z",
-          "last_status": "ok",
-          "source": "official gift link",
-          "url": "https://coin-master.co/4AKfPPT",
-          "source_url": "https://www.instagram.com/stories/coinmasterofficial/4065750334730381745/",
-          "sources": [
-            "official-instagram",
-            "official-facebook"
-          ]
         }
       ]
     },
@@ -1178,6 +1160,6 @@
       ]
     }
   ],
-  "updated": "2027-01-02T15:05:00Z",
+  "updated": "2027-01-02T15:07:56Z",
   "holds": []
 }
