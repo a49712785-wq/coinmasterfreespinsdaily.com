@@ -19,6 +19,23 @@
           "sources": [
             "official-facebook"
           ]
+        },
+        {
+          "code": "portal_3XWH8sw",
+          "amount": 0,
+          "label": "Free Reward",
+          "channel": "Instagram",
+          "drop_date": "2027-01-02",
+          "posted_at": "2027-01-02T10:07:00Z",
+          "added_at": "2027-01-02T10:08:47Z",
+          "checked_at": "2027-01-02T10:08:47Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/3XWH8sw",
+          "source_url": "https://www.instagram.com/coinmasterofficial/",
+          "sources": [
+            "official-instagram"
+          ]
         }
       ]
     },
@@ -1143,6 +1160,6 @@
       ]
     }
   ],
-  "updated": "2027-01-02T08:59:32Z",
+  "updated": "2027-01-02T10:08:47Z",
   "holds": []
 }
