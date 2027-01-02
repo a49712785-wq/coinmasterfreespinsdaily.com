@@ -1,6 +1,28 @@
 {
   "days": [
     {
+      "date": "2027-01-02",
+      "links": [
+        {
+          "code": "portal_4aeJTIq",
+          "amount": 0,
+          "label": "Bonus Gift",
+          "channel": "Facebook",
+          "drop_date": "2027-01-02",
+          "posted_at": "2027-01-02T08:00:00Z",
+          "added_at": "2027-01-02T08:28:00Z",
+          "checked_at": "2027-01-02T08:28:00Z",
+          "last_status": "ok",
+          "source": "official gift link",
+          "url": "https://coin-master.co/4aeJTIq",
+          "source_url": "https://www.facebook.com/coinmaster/",
+          "sources": [
+            "official-facebook"
+          ]
+        }
+      ]
+    },
+    {
       "date": "2027-01-01",
       "links": [
         {
@@ -1121,6 +1143,6 @@
       ]
     }
   ],
-  "updated": "2027-01-02T07:56:52Z",
+  "updated": "2027-01-02T08:28:00Z",
   "holds": []
 }
